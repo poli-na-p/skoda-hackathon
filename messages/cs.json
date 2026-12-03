@@ -462,5 +462,13 @@
     "example1": "Kdy se plánuje dovolená?",
     "example2": "Jak řešit konflikt v týmu?",
     "example3": "Jak přijmout nového člena týmu?"
+  },
+  "welcome": {
+    "title": "Vítej v boxech, nový pilote!",
+    "question": "Jedna otázka pro nastavení trasy: vedeš tým poprvé?",
+    "first": "Jsem vedoucí poprvé",
+    "firstSub": "Celá trasa se všemi tématy, asi 2 hodiny týdně.",
+    "experienced": "Jsem zkušený vedoucí",
+    "experiencedSub": "Na trase jen povinná témata, asi 1 hodina týdně. Zbytek zůstane jako volitelné vedlejší mise."
   }
 }
