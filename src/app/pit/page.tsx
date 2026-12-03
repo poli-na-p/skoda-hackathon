@@ -19,7 +19,7 @@ export default async function GaragePage() {
     }),
   ) as Record<CarPartKey, PartState>;
   const callouts: Callout[] = [];
-  if (g.current) callouts.push({ part: g.current.part, tone: "next", title: `${t(`pit.parts.${g.current.part}`)} · ${t("garage.nextPart")}`, subtitle: `„${g.current.title}“ ${g.current.done}/${g.current.total}` });
+  if (g.current) callouts.push({ part: g.current.part, tone: "next", title: `${t(`pit.parts.${g.current.part}`)} · ${t("garage.nextPart")}`, subtitle: `${g.current.title} · ${g.current.done}/${g.current.total}` });
   callouts.push({ part: "SPOILER", tone: g.spoiler ? "installed" : "bonus", title: `${t("pit.parts.SPOILER")} · ${t("garage.bonus")}`, subtitle: t("garage.optionalMission") });
   const partsTotal = Math.min(CAR_PARTS.length, g.stages.length) || CAR_PARTS.length;
   const fuelPct = g.current && g.current.xpTotal ? g.current.xpDone / g.current.xpTotal : 1;
