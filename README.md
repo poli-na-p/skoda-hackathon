@@ -126,16 +126,11 @@ The car art is placeholder SVG made for this project. Model names are used for t
 
 This is an MVP. These features are designed (the data model is already in `prisma/schema.prisma`) but not built yet. They are the roadmap:
 
-- Lootboxes (pity timer, duplicate protection, crafting) and the customization item database
-- Tuning (equip items, preview the car)
+- Tuning with lootboxes: managers who want to tune their car complete side quests and earn lootboxes with customization items (pity timer, duplicate protection, crafting)
 - Anonymous leaderboard ("pilots near your level")
 - Ghost races
-- Reminders for recurring tasks (RRULE, in-app and email). Recurring documents already create reminder records, but nothing sends them yet.
-- Tagging, archiving and mission editing in the HR UI. HR can already upload a document or a new version at `/hr/upload` (missions are generated as drafts, then HR publishes them).
-- Content API (`POST /api/content`) and webhooks for external content sources
 - Side quests, weekly challenges and seasonal events
 - First-run personalisation (preferred name, department, weekly budget), profile settings and data deletion
-- HR journey management and aggregated mission stats
 
 Other limitations:
 - Offline missions are plainer than LLM-written ones (fill-the-gap questions).
