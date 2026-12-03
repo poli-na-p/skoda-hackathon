@@ -186,7 +186,7 @@
     "saveMission": "Save mission",
     "saved": "Saved.",
     "journeysTitle": "Journeys",
-    "journeysSubtitle": "A journey is the ordered list of main missions. Add, replace or move missions, and set the onboarding length.",
+    "journeysSubtitle": "The order of topics on every pilot's route. Move a topic up or down and all routes are replanned. Mandatory topics always come first. Add a topic with Upload, replace one by uploading a new version, and edit mission texts on the document page.",
     "duration": "Onboarding length (days)",
     "roleOverrides": "Length per role (days)",
     "defaultJourney": "Default journey",
