@@ -22,6 +22,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "1.16.0",
     "@prisma/client": "6.19.3",
+    "@tesseract.js-data/ces": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
     "jszip": "3.10.2",
     "mammoth": "1.13.0",
     "next": "15.5.29",
@@ -31,6 +33,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "rrule": "2.8.1",
+    "tesseract.js": "7.0.0",
     "tsx": "4.23.15",
     "unpdf": "2.2.3",
     "zod": "4.6.7"

@@ -5,6 +5,7 @@ import { db } from "@/server/db";
 import { getGarage } from "@/server/pilot/garage";
 import { RouteMap, type MapStop } from "@/components/RouteMap";
 import formatConfig from "@config/mission-formats.json";
+import { anyVideos } from "@/server/content/videos";
 
 export default async function RouteMapPage() {
   const user = await requirePage("progress:self");
@@ -23,7 +24,11 @@ export default async function RouteMapPage() {
   });
   // A format is live when a published mission of this pilot uses it.
   const usedTypes = new Set([...g.bySlot.values(), ...g.side].map((v) => v.mission.type as string));
-  const formats = formatConfig.formats.map((f) => ({ ...f, live: Boolean(f.always) || (f.missionTypes ?? []).some((x) => usedTypes.has(x)) }));
+  const hasVideos = anyVideos();
+  const formats = formatConfig.formats.map((f) => ({
+    ...f,
+    live: Boolean(f.always) || ("videos" in f && f.videos === true && hasVideos) || (f.missionTypes ?? []).some((x) => usedTypes.has(x)),
+  }));
   return (
     <div className="space-y-5">
       <header>

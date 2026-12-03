@@ -27,7 +27,7 @@ make run               # starts the app and the background worker
 
 A plain-language architecture overview, including how to connect company systems, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Put the Slack files into `data/raw/` unchanged before running `make ingest`.
+Put the Slack files, including the videos, into `data/raw/` unchanged before running `make ingest`.
 
 ## Run pipeline
 
@@ -36,9 +36,11 @@ make ingest
 ```
 
 1. Reads the files in `data/raw/` that are listed in `config/document-groups.json`.
-2. Extracts the text (PDF, DOCX, PPTX, MD).
+2. Extracts the text (PDF, DOCX, PPTX, XLSX, MD). Image-only content (PNG/JPG summaries, picture-only slides, scanned PDF pages) is read with offline OCR (tesseract.js with Czech and English language data, no internet or key needed).
 3. Generates missions and publishes them.
 4. Recalculates every pilot's schedule.
+
+Videos (MP4, WebM, MOV) are linked to a topic with `videos` in `config/document-groups.json`. They are not converted: the app streams them from `data/raw/` and shows them on that topic's mission pages, and the Video format on the route map turns live. File names are matched ignoring accents and case.
 
 The extracted chunks and the generated missions are also written to `data/processed/<topic>.<language>.json` for inspection. Do not edit generated data by hand. Running it again skips documents whose text has not changed.
 
@@ -72,7 +74,7 @@ The e2e mission test completes one real mission for the `pilot` account.
 **Pilot**
 - **Garage (`/pit`):** the car with installed, next and missing parts, a Continue button, and a menu with Route map, Tuning (coming soon) and Škopilot (coming soon). Stats: level, km driven, parts and active days.
 - **Route map (`/pit/missions`):** a road with one stop per topic and your car at the current stop, the mission formats (live or coming soon, from `config/mission-formats.json`), and every stop's missions.
-- **Mission page:** reading content, quiz with answer checking, explanation and source quote, real-life activity checklist or reflection, and a "part installed" celebration.
+- **Mission page:** the topic's video (if there is one), reading content, quiz with answer checking, explanation and source quote, real-life activity checklist or reflection, and a "part installed" celebration.
 - **Profile (`/pit/profile`):** read-only.
 
 **HR admin**
@@ -126,26 +128,16 @@ The car art is placeholder SVG made for this project. Model names are used for t
 
 This is an MVP. These features are designed (the data model is already in `prisma/schema.prisma`) but not built yet. They are the roadmap:
 
-- Lootboxes (pity timer, duplicate protection, crafting) and the customization item database
-- Tuning (equip items, preview the car)
+- Tuning with lootboxes: managers who want to tune their car complete side quests and earn lootboxes with customization items (pity timer, duplicate protection, crafting)
 - Anonymous leaderboard ("pilots near your level")
 - Ghost races
-- Reminders for recurring tasks (RRULE, in-app and email). Recurring documents already create reminder records, but nothing sends them yet.
-- Tagging, archiving and mission editing in the HR UI. HR can already upload a document or a new version at `/hr/upload` (missions are generated as drafts, then HR publishes them).
-- Content API (`POST /api/content`) and webhooks for external content sources
 - Side quests, weekly challenges and seasonal events
 - First-run personalisation (preferred name, department, weekly budget), profile settings and data deletion
-- HR journey management and aggregated mission stats
 
 Other limitations:
 - Offline missions are plainer than LLM-written ones (fill-the-gap questions).
-- Image-only files (PNG summaries, `Company_Culture_EN_CZ.pdf`, the `Shrnutí` decks) and the `.xlsx` self-assessment are not read.
+- OCR text from infographics is imperfect, so missions built from them can be rougher than those from text documents.
+- Videos are watched, not transcribed: a topic's questions come from its documents.
+- The organizers' intro deck (`Hackathon_New leader onboarding_Intro.pptx`) is about the hackathon itself and is not used as content.
 - The pilot test account has no department or role set by default (`APP_PILOT_DEPARTMENT`, `APP_PILOT_ROLE`), so the role-specific document (`tariff-leadership`) is filtered out of its journey.
 - Topics that exist in only one language are shown in that language.
-
-## Working with Git
-
-- Commit and push regularly so the team can share and recover its work.
-- Before committing, use `git status` and `git diff` to review changes. Check for secrets, raw data and generated files.
-- Commit the code, configuration, prompts, dependency lock files and instructions needed to reproduce the project. Do not rely on local-only settings.
-- If a secret is committed, tell the organizers and revoke or rotate it. Removing it in a later commit does not remove it from Git history.

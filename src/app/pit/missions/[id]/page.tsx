@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { topicTitle } from "@/lib/topics";
 import { db } from "@/server/db";
 import { requirePage } from "@/server/auth/session";
+import { videosForGroup } from "@/server/content/videos";
 import { MissionPlayer } from "./MissionPlayer";
 
 export default async function MissionPage({ params }: { params: Promise<{ id: string }> }) {
@@ -15,6 +16,7 @@ export default async function MissionPage({ params }: { params: Promise<{ id: st
   });
   if (!mission) notFound();
   const locale = await getLocale();
+  const videos = videosForGroup(mission.document.groupKey, locale);
   const done = await db.missionProgress.findUnique({ where: { profileId_slotKey: { profileId: user.profileId!, slotKey: mission.slotKey } } });
   return (
     <article className="mx-auto max-w-3xl space-y-5">
@@ -25,6 +27,19 @@ export default async function MissionPage({ params }: { params: Promise<{ id: st
         <p className="mt-3 text-mute"><span className="font-semibold text-ink">{t("goal")}:</span> {mission.goal}</p>
         {done && <p className="mt-3 rounded-lg bg-volt/10 p-3 text-sm text-volt">{t("alreadyDone")}</p>}
       </header>
+      {videos.length > 0 && (
+        <section className="card">
+          <h2 className="h2 mb-2">{t("watch")}</h2>
+          <div className="space-y-4">
+            {videos.map((v) => (
+              <figure key={v.file}>
+                <video controls preload="metadata" playsInline className="w-full rounded-xl bg-black" src={v.url} />
+                <figcaption className="mt-1 text-xs text-mute">{v.file}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
       {(mission.body || mission.summary) && (
         <section className="card">
           <h2 className="h2 mb-2">{t("read")}</h2>
