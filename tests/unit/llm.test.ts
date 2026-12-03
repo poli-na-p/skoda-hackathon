@@ -36,3 +36,13 @@ describe("OpenAI-compatible generator", () => {
     expect((init.headers as Record<string, string>).authorization).toBe("Bearer k");
   });
 });
+
+describe("OpenAI-compatible generator retries", () => {
+  it("asks again after broken JSON", async () => {
+    vi.stubEnv("LLM_BASE_URL", "https://example.test/v1");
+    const replies = ["{ missions: [", JSON.stringify({ missions: [mission] })];
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: replies.shift() } }] }))));
+    const out = await openaiCompatibleGenerator.generate(input as never);
+    expect(out?.length).toBe(1);
+  });
+});
