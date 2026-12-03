@@ -12,6 +12,7 @@
     "start": "next start -H 0.0.0.0",
     "worker": "tsx src/server/jobs/worker.ts",
     "ingest": "tsx pipelines/ingest.ts",
+    "demo": "tsx pipelines/demo-progress.ts",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "typecheck": "tsc --noEmit",

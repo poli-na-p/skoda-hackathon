@@ -18,7 +18,7 @@ export default async function LoginPage() {
         <h1 className="display mt-3 text-4xl font-black uppercase text-ink drop-shadow-[0_0_18px_rgba(120,250,174,0.35)] sm:text-6xl">Leader&apos;s Drive</h1>
         <p className="mt-3 text-mute">{t("entry.subtitle")}</p>
         <CarOutline className="mx-auto my-6 w-64 sm:w-80" />
-        <LoginForm pilotUser={process.env.APP_PILOT_USER || "pilot"} hrUser={process.env.APP_ADMIN_USER || "admin"} />
+        <LoginForm defaultUser={process.env.APP_PILOT_USER || "pilot"} />
       </div>
     </main>
   );

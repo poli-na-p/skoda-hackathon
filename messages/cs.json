@@ -11,8 +11,10 @@
     "hours": "{count, plural, one {# hodina} few {# hodiny} other {# hodin}}",
     "language": "Jazyk",
     "signOut": "Odhlásit se",
-    "duck": "Gumová kachnička tuto zprávu schválila. 🦆 (The rubber duck has approved this message.)",
-    "none": "Zatím tu nic není."
+    "duck": "Gumová kachnička tuto zprávu schválila. 🦆",
+    "none": "Zatím tu nic není.",
+    "toPilotView": "Pohled pilota",
+    "toHrView": "Pohled HR admina"
   },
   "nav": {
     "pitWall": "Boxy",
@@ -36,11 +38,10 @@
     "missionsParts": "Mise a díly",
     "analytics": "Analytika",
     "skopilot": "Škopilot",
-    "stk": "STK – technická kontrola",
-    "customize": "Garáž: lak a kola"
+    "tuning": "Tuning: lak a kola"
   },
   "login": {
-    "title": "Přihlášení do Pit Lane",
+    "title": "Přihlášení do Leader's Drive",
     "subtitle": "Gamifikovaný onboarding pro nové manažery",
     "username": "Uživatelské jméno",
     "password": "Heslo",
@@ -249,7 +250,7 @@
   },
   "missions": {
     "title": "Mapa trasy",
-    "subtitle": "Každá etapa je jedno téma. Splňte všechny jeho mise a díl se namontuje.",
+    "subtitle": "Jeďte od zastávky k zastávce. Každá zastávka je jedno téma z onboardingových dokumentů Škody; splňte její mise a namontujete díl auta.",
     "week": "Týden {n}",
     "weekOf": "od {date}",
     "current": "Tento týden",
@@ -284,50 +285,57 @@
     "type": {
       "QUIZ": "Kvíz",
       "SCENARIO": "Scénář",
-      "CHECKLIST": "Kontrolní seznam",
-      "FIND": "Najdi to",
+      "CHECKLIST": "Aktivita v praxi",
+      "FIND": "Objevovací úkol",
       "REFLECTION": "Zamyšlení"
     },
     "celebrateProgress": "{part}: {done} z {total} misí",
     "stage": "Úroveň {level}",
-    "sideQuests": "Volitelné mise a pit stopy"
+    "sideQuests": "Volitelné mise a pit stopy",
+    "youAreHere": "Tady jste",
+    "finish": "Cíl",
+    "start": "Start",
+    "formats": "Formáty misí",
+    "formatsSub": "Jak vás může zastávka něco naučit. Formáty označené „brzy“ jsou v plánu.",
+    "soon": "brzy",
+    "count": "{count, plural, one {# mise} few {# mise} other {# misí}}",
+    "format": {
+      "TEXT": "Text / článek",
+      "VIDEO": "Video",
+      "AUDIO": "Podcast / audio",
+      "QUIZ": "Kvíz",
+      "SCENARIO": "Interaktivní scénář",
+      "MODULE": "Výukový modul",
+      "REFLECTION": "Zamyšlení",
+      "ASSISTANT": "AI / digitální asistent",
+      "CHECKLIST": "Aktivita v praxi",
+      "FIND": "Objevovací úkol"
+    }
   },
   "soon": {
     "title": "Již brzy",
-    "text": "Tato část Pit Lane je v plánu. Mezitím pokračujte ve stavbě svého auta!"
+    "text": "Tato část Leader's Drive je v plánu. Mezitím pokračujte ve stavbě svého auta!"
   },
   "entry": {
     "kicker": "Škoda · onboarding nových lídrů",
     "subtitle": "Postav si své auto během prvních měsíců ve vedoucí roli",
-    "chooseRole": "Vyberte si roli",
-    "pilot": "Pilot",
-    "pilotText": "Jsem nový lídr. Plním mise, sbírám XP a stavím své auto.",
-    "hr": "HR pit tým",
-    "hrText": "Jsem z HR. Nahrávám dokumenty, z nich vznikají mise, a podporuji piloty.",
     "start": "Start",
     "engine": "Engine",
     "credentials": "Přihlašovací údaje",
-    "hint": "Demo účty: pilot / changeme a admin / changeme."
+    "hint": "Jedno přihlášení pro všechny. Demo: pilot / changeme (Jana, pilotka) nebo admin / changeme (HR admin, může i hrát)."
   },
   "garage": {
     "pilot": "Pilot",
-    "levelChip": "LVL {level} · {part} hotov",
-    "levelChipStart": "LVL {level} · na cestě",
+    "levelChip": "ÚR. {level} · {part} hotovo",
+    "levelChipStart": "ÚR. {level} · na cestě",
     "continue": "Pokračovat",
     "continueSub": "Úroveň {level} · „{topic}“ · mise {n} z {total}",
     "allDone": "Auto je hotové!",
     "allDoneSub": "Všechny díly jsou namontované. Vedlejší mise přibývají dál.",
-    "customize": "Garáž",
-    "customizeSub": "Lak a kola",
     "route": "Mapa trasy",
     "routeSub": "{done} z {total} etap",
-    "stk": "STK",
-    "stkSub": "Boss úrovně",
     "skopilot": "Škopilot",
     "skopilotSub": "Zeptej se mechanika",
-    "changeRole": "Změnit roli",
-    "fuel": "Palivo do úrovně {level}",
-    "fuelValue": "{current} / {total} XP",
     "km": "Najeto",
     "kmUnit": "km",
     "parts": "Díly",
@@ -338,7 +346,11 @@
     "optionalMission": "Volitelná mise",
     "installed": "namontováno",
     "model": "Váš model: {name} ({year})",
-    "partOf": "{part} · úroveň {level}"
+    "partOf": "{part} · úroveň {level}",
+    "tuning": "Tuning",
+    "tuningSub": "Lak, kola a spoilery · brzy",
+    "level": "Úroveň",
+    "levelOf": "z {total}"
   },
   "profile": {
     "title": "Profil pilota",

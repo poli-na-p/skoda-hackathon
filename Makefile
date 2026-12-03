@@ -1,4 +1,4 @@
-.PHONY: setup ingest run stop dev test e2e typecheck seed shell reset logs
+.PHONY: setup ingest demo run stop dev test e2e typecheck seed shell reset logs
 
 COMPOSE = docker compose
 DEV = $(COMPOSE) run --rm -T dev
@@ -14,6 +14,10 @@ setup:
 ingest:
 	$(COMPOSE) up -d db
 	$(DEV) npm run ingest
+
+# Give the demo pilot example progress (first DEMO_STAGES topics, default 2).
+demo:
+	$(DEV) npm run demo
 
 # Start the production app (http://localhost:3000) and the background worker.
 run:

@@ -42,6 +42,15 @@ const POLICY: Record<Role, ReadonlySet<Action>> = {
 /** Minimum group size before any aggregate is shown (k-anonymity). */
 export const K_ANONYMITY_MIN = 5;
 
+/**
+ * The role used for permission checks. A PILOT account is always a pilot.
+ * An HR account (admin) works in the HR view by default and can switch to its
+ * own pilot view; it never has both sets of permissions at once.
+ */
+export function effectiveRole(accountRole: Role, mode: string | undefined | null): Role {
+  return accountRole === "HR" && mode === "pilot" ? "PILOT" : accountRole;
+}
+
 export function can(role: Role | null | undefined, action: Action): boolean {
   if (!role) return false;
   return POLICY[role]?.has(action) ?? false;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { logoutAction } from "@/server/actions/auth";
+import { logoutAction, switchViewAction } from "@/server/actions/auth";
+import { getSessionUser } from "@/server/auth/session";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 import { NavLinks, type NavItem } from "./NavLinks";
@@ -20,6 +21,9 @@ export async function AppShell({
   children: React.ReactNode;
 }) {
   const t = await getTranslations();
+  const user = await getSessionUser();
+  const target = user?.role === "HR" ? "pilot" : "hr";
+  const canSwitch = user?.accountRole === "HR" && user.profileId;
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-pit-950/85 backdrop-blur">
@@ -33,9 +37,16 @@ export async function AppShell({
               {identity}
               <NotificationTray />
               <LanguageSwitcher />
+              {canSwitch && (
+                <form action={switchViewAction.bind(null, target)}>
+                  <button className="rounded-lg border border-sky-400/40 px-2 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-400/10">
+                    {target === "pilot" ? t("common.toPilotView") : t("common.toHrView")}
+                  </button>
+                </form>
+              )}
               <form action={logoutAction}>
-                <button className="rounded-lg px-2 py-1.5 text-xs font-semibold text-mute hover:bg-white/10 hover:text-ink" title={t("common.signOut")}>
-                  {t("garage.changeRole")}
+                <button className="rounded-lg px-2 py-1.5 text-xs font-semibold text-mute hover:bg-white/10 hover:text-ink">
+                  {t("common.signOut")}
                 </button>
               </form>
             </div>

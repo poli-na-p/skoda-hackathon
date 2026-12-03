@@ -22,13 +22,11 @@ export default async function GaragePage() {
   if (g.current) callouts.push({ part: g.current.part, tone: "next", title: `${t(`pit.parts.${g.current.part}`)} · ${t("garage.nextPart")}`, subtitle: `${g.current.title} · ${g.current.done}/${g.current.total}` });
   callouts.push({ part: "SPOILER", tone: g.spoiler ? "installed" : "bonus", title: `${t("pit.parts.SPOILER")} · ${t("garage.bonus")}`, subtitle: t("garage.optionalMission") });
   const partsTotal = Math.min(CAR_PARTS.length, g.stages.length) || CAR_PARTS.length;
-  const fuelPct = g.current && g.current.xpTotal ? g.current.xpDone / g.current.xpTotal : 1;
   const stagesDone = g.stages.filter((s) => s.complete).length;
 
   const menu = [
-    { href: "/pit/garage", label: t("garage.customize"), sub: t("garage.customizeSub") },
+    { href: "/pit/tuning", label: t("garage.tuning"), sub: t("garage.tuningSub") },
     { href: "/pit/missions", label: t("garage.route"), sub: t("garage.routeSub", { done: stagesDone, total: g.stages.length }) },
-    { href: "/pit/stk", label: t("garage.stk"), sub: t("garage.stkSub"), accent: true },
     { href: "/pit/skopilot", label: t("garage.skopilot"), sub: t("garage.skopilotSub") },
   ];
 
@@ -54,20 +52,15 @@ export default async function GaragePage() {
           {menu.map((m) => (
             <Link key={m.href} href={m.href} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-pit-950/50 px-4 py-3 transition hover:border-volt/50">
               <span className="display text-sm font-semibold uppercase">{m.label}</span>
-              <span className={`text-right text-xs ${m.accent ? "font-semibold text-amber-300" : "text-mute"}`}>{m.sub}</span>
+              <span className="text-right text-xs text-mute">{m.sub}</span>
             </Link>
           ))}
         </nav>
       </div>
       <dl className="grid grid-cols-2 gap-4 border-t border-white/10 bg-pit-950/40 p-4 sm:grid-cols-4 sm:p-6">
-        <div className="col-span-2 sm:col-span-1">
-          <dt className="text-[10px] uppercase tracking-widest text-mute">{t("garage.fuel", { level: g.level + 1 })}</dt>
-          <dd className="mt-1.5">
-            <div className="flex gap-1" role="progressbar" aria-valuenow={Math.round(fuelPct * 100)} aria-valuemax={100}>
-              {Array.from({ length: 10 }, (_, i) => <span key={i} className={`h-2.5 flex-1 rounded-sm ${i < Math.round(fuelPct * 10) ? "bg-volt" : "bg-white/10"}`} />)}
-            </div>
-            <span className="display mt-1 block text-xs">{t("garage.fuelValue", { current: g.current?.xpDone ?? 0, total: g.current?.xpTotal ?? 0 })}</span>
-          </dd>
+        <div>
+          <dt className="text-[10px] uppercase tracking-widest text-mute">{t("garage.level")}</dt>
+          <dd className="display mt-1 text-2xl font-bold text-volt">{g.level} <span className="text-xs font-normal text-mute">{t("garage.levelOf", { total: g.stages.length })}</span></dd>
         </div>
         <div>
           <dt className="text-[10px] uppercase tracking-widest text-mute">{t("garage.km")}</dt>

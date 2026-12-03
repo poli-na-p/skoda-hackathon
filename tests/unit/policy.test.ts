@@ -46,3 +46,20 @@ describe("authorization policy", () => {
     expect(new Set(API_ROUTE_ACTIONS.map((r) => r.prefix)).size).toBe(API_ROUTE_ACTIONS.length);
   });
 });
+
+import { effectiveRole } from "@/server/policy";
+
+describe("view switching", () => {
+  it("an admin in pilot view has pilot permissions only", () => {
+    const role = effectiveRole("HR", "pilot");
+    expect(can(role, "progress:self")).toBe(true);
+    expect(can(role, "content:write")).toBe(false);
+  });
+  it("an admin in HR view still cannot read progress", () => {
+    expect(can(effectiveRole("HR", "hr"), "progress:self")).toBe(false);
+    expect(can(effectiveRole("HR", undefined), "progress:self")).toBe(false);
+  });
+  it("a pilot account can never switch to HR", () => {
+    expect(effectiveRole("PILOT", "hr")).toBe("PILOT");
+  });
+});

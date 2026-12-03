@@ -30,3 +30,14 @@ test("language switch is saved and changes the UI", async ({ page }) => {
   await page.getByRole("button", { name: "en", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test("an admin can switch to the pilot view and back", async ({ page }) => {
+  await login(page, HR);
+  await expect(page).toHaveURL(/\/hr/);
+  await page.getByRole("button", { name: /pilot view|pohled pilota/i }).click();
+  await expect(page).toHaveURL(/\/pit$/);
+  await page.goto("/hr");
+  await expect(page).toHaveURL(/\/pit$/); // no HR rights in the pilot view
+  await page.getByRole("button", { name: /HR admin view|pohled HR admina/i }).click();
+  await expect(page).toHaveURL(/\/hr$/);
+});
