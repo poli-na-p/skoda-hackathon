@@ -33,7 +33,7 @@ Submission deadline: last commit before **Fri 4 Dec 2026, 10:30**.
   - Below that: each stage's missions, then side and pit-stop quests.
 - **Mission page:** reading content, quiz with answer checking, explanation and source quote, a checklist (shown as "Real-life activity") or a reflection, and a celebration screen.
 - **Profile `/pit/profile`:** read-only.
-- **HR `/hr`:** read-only documents table, and a document preview with "Publish all drafts". Routes, Missions & parts and Analytics are coming soon.
+- **HR `/hr`:** documents table with **Upload document** (`/hr/upload`, `uploadDocumentAction` in `src/server/actions/hr.ts`), and a document preview with "Upload a new version" and "Publish all drafts". Uploads create draft missions. Routes, Missions & parts and Analytics are coming soon.
 - **Header:** logo, name, level chip, notifications (one inline pill plus a bell), EN/CS switch, view switch (admins only), sign out.
 
 ## Key code
@@ -53,8 +53,9 @@ Submission deadline: last commit before **Fri 4 Dec 2026, 10:30**.
 ## Known small issues and next ideas
 - Fixed: the header chip now names the next part ("LVL 2 · next: Wheels"), the same one the car shows.
 - Fixed: topic names come from `config/document-groups.json` in the reader's language (`src/lib/topics.ts`). Missions that exist in only one language show "Available in Czech/English only". The mission text itself stays in its source language.
+- Route map formats: "Interactive scenario" and "AI / digital assistant" were removed on request (`config/mission-formats.json`).
 - Checked: garage, route map and profile on a phone and in Czech. The mobile "Sign out" no longer wraps.
-- Roadmap features stay "coming soon": lootboxes, tuning, leaderboard, races, reminders, HR upload and editing, content API, side quests and challenges, personalisation.
+- Roadmap features stay "coming soon": lootboxes, tuning, leaderboard, races, reminders, HR tagging and mission editing, content API, side quests and challenges, personalisation.
 
 ## How the user likes to work
 - Short time boxes (often 20 minutes). Commit (and try to push) after each round.

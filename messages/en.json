@@ -115,8 +115,8 @@
     "rrule": "Repeats",
     "rruleCustom": "Custom RRULE",
     "leadDays": "Remind this many days before",
-    "pairWith": "Language version of",
-    "pairNone": "New document (not a translation)",
+    "pairWith": "Update or translate an existing topic",
+    "pairNone": "New topic",
     "submitUpload": "Upload and generate missions",
     "uploading": "Uploading…",
     "rrulePresets": {
@@ -211,7 +211,14 @@
     "colWhen": "When",
     "colActor": "Who",
     "colAction": "Action",
-    "colEntity": "Item"
+    "colEntity": "Item",
+    "uploadError": {
+      "noFiles": "Choose at least one file.",
+      "noTitle": "Enter a title.",
+      "noTopic": "Choose a topic.",
+      "tooBig": "The files are too large (max 20 MB together).",
+      "failed": "We could not read text from these files. Try a PDF, DOCX or PPTX with real text."
+    }
   },
   "pit": {
     "greeting": "Welcome back, {name}!",

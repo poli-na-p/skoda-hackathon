@@ -129,7 +129,7 @@ This is an MVP. These features are designed (the data model is already in `prism
 - Anonymous leaderboard ("pilots near your level")
 - Ghost races
 - Reminders for recurring tasks (RRULE, in-app and email). Recurring documents already create reminder records, but nothing sends them yet.
-- HR upload, tagging, version management and mission editing in the UI. The processing code exists in `src/server/content/service.ts`, but the HR area is read-only for now.
+- Tagging, archiving and mission editing in the HR UI. HR can already upload a document or a new version at `/hr/upload` (missions are generated as drafts, then HR publishes them).
 - Content API (`POST /api/content`) and webhooks for external content sources
 - Side quests, weekly challenges and seasonal events
 - First-run personalisation (preferred name, department, weekly budget), profile settings and data deletion

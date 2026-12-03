@@ -23,3 +23,21 @@ test("HR library lists documents and previews missions with source quotes", asyn
   await expect(page.getByRole("heading", { name: "Generated missions" })).toBeVisible();
   await expect(page.locator("blockquote").first()).toBeVisible();
 });
+
+test("HR can open the upload form, also for a new version of a document", async ({ page }) => {
+  await login(page, HR);
+  await page.getByRole("link", { name: /Upload document|Nahrát dokument/ }).click();
+  await expect(page).toHaveURL(/\/hr\/upload$/);
+  await expect(page.locator("input[name=files]")).toBeVisible();
+  await page.goto("/hr");
+  await page.locator("tbody a").first().click();
+  await page.getByRole("link", { name: /Upload a new version|Nahrát novou verzi/ }).click();
+  await expect(page).toHaveURL(/\/hr\/upload\?group=/);
+  await expect(page.locator("select[name=pairWith]")).not.toHaveValue("");
+});
+
+test("pilots cannot open the upload form", async ({ page }) => {
+  await login(page, PILOT);
+  await page.goto("/hr/upload");
+  await expect(page).not.toHaveURL(/\/hr\/upload/);
+});
