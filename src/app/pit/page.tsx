@@ -29,6 +29,7 @@ export default async function GaragePage() {
     { href: "/pit/tuning", label: t("garage.tuning"), sub: t("garage.tuningSub") },
     { href: "/pit/missions", label: t("garage.route"), sub: t("garage.routeSub", { done: stagesDone, total: g.stages.length }) },
     { href: "/pit/skopilot", label: t("garage.skopilot"), sub: t("garage.skopilotSub") },
+    { href: "/pit/races", label: t("garage.races"), sub: t("garage.racesSub") },
   ];
 
   const welcome = !g.profile.setupDone && (
