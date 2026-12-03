@@ -9,8 +9,12 @@ Leader's Drive turns scattered HR onboarding material into one journey. Every ne
 
 ## Prerequisites
 
-- Docker with Docker Compose v2. Node 22, PostgreSQL 16 and Playwright all run in containers, so nothing else needs installing.
-- `make` on macOS and Linux (macOS: `xcode-select --install`). On Windows, see [Windows](#windows) below.
+- **Docker with Docker Compose v2.** Node 22, PostgreSQL 16 and Playwright all run in containers, so nothing else needs installing.
+  - macOS and Windows: install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it (the whale icon appears in the menu bar or tray).
+  - Linux: install Docker Engine and the Compose plugin, for example on Ubuntu with the [official guide](https://docs.docker.com/engine/install/ubuntu/).
+  - Check: `docker compose version` prints a version.
+- **`make`** on macOS and Linux. macOS: `xcode-select --install`. Ubuntu/Debian: `sudo apt install make`. On Windows, see [Windows](#windows) below.
+- **Internet for the first `make setup`.** It downloads the images and packages and takes a few minutes. After that, the app and the pipeline run offline.
 - No API key is needed. Missions are generated offline from the documents.
 
 ## Setup
