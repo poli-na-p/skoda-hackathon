@@ -9,6 +9,7 @@ import path from "node:path";
 import { PrismaClient } from "@prisma/client";
 import { ingestDocument } from "../src/server/content/service";
 import { replanAll } from "../src/server/scheduler/service";
+import { stopOcr } from "./lib/ocr";
 
 process.env.INLINE_JOBS = "1";
 // Schedules are recalculated once at the end instead of after every document.
@@ -83,6 +84,7 @@ async function main() {
     console.log(`Schedules recalculated for ${pilots} pilot(s).`);
     writeFileSync(path.join(OUT, "ingest-report.json"), JSON.stringify({ at: new Date().toISOString(), report }, null, 2));
   } finally {
+    await stopOcr();
     await db.$disconnect();
   }
 }

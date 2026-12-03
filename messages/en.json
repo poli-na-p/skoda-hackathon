@@ -266,6 +266,7 @@
     "empty": "No missions scheduled yet. Ask HR to publish content.",
     "goal": "Goal",
     "read": "Read",
+    "watch": "Watch",
     "questions": "Questions",
     "questionN": "Question {n} of {total}",
     "check": "Check answer",
