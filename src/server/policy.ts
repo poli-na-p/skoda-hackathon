@@ -83,6 +83,7 @@ export const API_ROUTE_ACTIONS: { prefix: string; action: Action }[] = [
   { prefix: "/api/pilot", action: "pilot:self" },
   { prefix: "/api/progress", action: "progress:self" },
   { prefix: "/api/missions", action: "progress:self" },
+  { prefix: "/api/media", action: "progress:self" },
   { prefix: "/api/leaderboard", action: "leaderboard:read" },
   { prefix: "/api/races", action: "race:play" },
   { prefix: "/api/garage", action: "garage:self" },
