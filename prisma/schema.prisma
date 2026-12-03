@@ -1,4 +1,4 @@
-// Pit Lane data model.
+// Leader's Drive data model.
 // Privacy rule: PublicPilot is the only table exposed by public views
 // (leaderboard, races). It has no foreign key to User. The private link
 // lives on PilotProfile.publicPilotId and is never returned by the API.

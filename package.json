@@ -1,8 +1,8 @@
 {
-  "name": "pit-lane",
+  "name": "leaders-drive",
   "version": "0.1.0",
   "private": true,
-  "description": "Pit Lane: gamified onboarding for new managers (EN + CS)",
+  "description": "Leader's Drive: gamified onboarding for new managers (EN + CS)",
   "engines": {
     "node": ">=22"
   },

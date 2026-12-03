@@ -199,7 +199,7 @@ venv.bak/
 /data/processed/*
 !/data/processed/.gitkeep
 
-# ----- Pit Lane -----
+# ----- Leader's Drive -----
 .next/
 next-env.d.ts
 test-results/
