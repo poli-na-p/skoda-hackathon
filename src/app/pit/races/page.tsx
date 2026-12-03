@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { SkodaCar, modelInfo } from "@/components/SkodaCar";
 import { requirePage } from "@/server/auth/session";
 import { db } from "@/server/db";
-import { DAILY_REWARDED_RACES, leaderboard, LOSS_XP, PENALTY_MS, RACE_QUESTIONS, WIN_XP } from "@/server/races/service";
+import { DAILY_REWARDED_RACES, leaderboard, LOSS_XP, WIN_XP } from "@/server/races/service";
 
 /** Anonymous leaderboard and the start of a ghost race. */
 export default async function RacesPage() {
@@ -14,14 +14,14 @@ export default async function RacesPage() {
   const rows = await leaderboard(db, profile.publicPilotId);
   const recent = await db.raceResult.findMany({ where: { profileId: profile.id }, orderBy: { createdAt: "desc" }, take: 5 });
   const fmt = (n: number) => n.toLocaleString(locale === "cs" ? "cs-CZ" : "en-GB");
-  const sec = (ms: number | null) => (ms == null ? "–" : `${(ms / 1000).toFixed(1)} s`);
+  const sec = (ms: number | null) => (ms == null ? "–" : `${(ms / 1000).toFixed(2)} s`);
 
   return (
     <div className="space-y-5">
       <header className="card flex flex-wrap items-center justify-between gap-4">
         <div className="max-w-2xl">
           <h1 className="h1">{t("title")}</h1>
-          <p className="mt-1 text-mute">{t("intro", { n: RACE_QUESTIONS, penalty: PENALTY_MS / 1000 })}</p>
+          <p className="mt-1 text-mute">{t("intro")}</p>
           <p className="mt-1 text-xs text-mute">{t("rewards", { win: WIN_XP, loss: LOSS_XP, cap: DAILY_REWARDED_RACES })}</p>
         </div>
         <Link href="/pit/races/run" className="rounded-2xl bg-volt px-6 py-4 text-pit-950 shadow-[0_0_30px_rgba(120,250,174,0.35)] transition hover:bg-volt-dim">
