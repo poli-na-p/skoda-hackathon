@@ -43,14 +43,15 @@ export async function setExperienceAction(formData: FormData): Promise<void> {
   revalidatePath("/pit", "layout");
 }
 
-/** Finishes a ghost race. Scoring happens on the server; the client only sends answers and times. */
+/** Finishes a drag race. The server checks the time is possible for the pilot's car before storing it. */
 export async function finishRaceAction(raw: unknown) {
   const user = await requirePilot("progress:self");
   const input = z.object({
-    questionIds: z.array(z.string()).min(1).max(10),
-    answers: z.array(z.number().int().min(-1).max(3)).max(10),
-    timesMs: z.array(z.number().min(0)).max(10),
     ghostRunId: z.string(),
+    finishMs: z.number().int().min(1000).max(120000),
+    timeline: z.array(z.tuple([z.number().min(0), z.number().min(0).max(1)])).min(2).max(1500),
+    perfectShifts: z.number().int().min(0).max(4),
+    launch: z.enum(["perfect", "bog", "spin"]),
   }).parse(raw);
   const { finishRace } = await import("../races/service");
   const result = await finishRace(db, user.profileId, input);
