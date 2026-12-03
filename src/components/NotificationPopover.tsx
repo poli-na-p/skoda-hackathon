@@ -35,7 +35,7 @@ export function NotificationPopover({ notes, label, empty }: { notes: RenderedNo
   return (
     <div ref={ref} className="relative flex items-center gap-2">
       <div className="hidden max-w-[460px] items-center gap-1.5 overflow-hidden lg:flex">
-        {notes.slice(0, 2).map((n, i) => <Pill key={i} n={n} />)}
+        {notes.slice(0, 1).map((n, i) => <Pill key={i} n={n} />)}
       </div>
       <button
         type="button"
