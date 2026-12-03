@@ -10,7 +10,7 @@ test("pilot sees the garage with the car, Continue button and stats", async ({ p
 
 test("every nav link opens a page (no 404)", async ({ page }) => {
   await login(page, PILOT);
-  for (const path of ["/pit/missions", "/pit/profile", "/pit/tuning", "/pit/skopilot"]) {
+  for (const path of ["/pit/missions", "/pit/profile", "/pit/tuning", "/pit/skopilot", "/pit/races", "/pit/races/run"]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
   }
