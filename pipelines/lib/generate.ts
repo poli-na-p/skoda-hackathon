@@ -1,15 +1,16 @@
 import { cacheGenerator } from "./generators/cache";
 import { claudeGenerator } from "./generators/claude";
 import { offlineGenerator } from "./generators/offline";
+import { openaiCompatibleGenerator } from "./generators/openai-compatible";
 import type { GenerationInput, MissionGenerator } from "./generators/types";
 import { findChunkForQuote, MissionDraft, validateDrafts, type ValidationIssue } from "./schema";
 
-export const GENERATORS: MissionGenerator[] = [cacheGenerator, claudeGenerator, offlineGenerator];
+export const GENERATORS: MissionGenerator[] = [cacheGenerator, openaiCompatibleGenerator, claudeGenerator, offlineGenerator];
 
 export type GenerationOutcome = { generator: MissionGenerator["id"]; drafts: MissionDraft[]; issues: ValidationIssue[] };
 
 /**
- * Tries each generator in order (cache → Claude → offline). Questions whose
+ * Tries each generator in order (cache → free LLM API → Claude → offline). Questions whose
  * source quote cannot be found in the document are dropped, so no mission
  * contains an unsupported claim. Missions that become invalid are dropped too.
  */

@@ -144,7 +144,8 @@
       "cache": "zkontrolovaná cache misí",
       "claude": "Claude",
       "offline": "offline generátor",
-      "diff": "detekce změn"
+      "diff": "detekce změn",
+      "llm": "bezplatné LLM API"
     },
     "est": "Odhadovaný čas",
     "estOverride": "Přepsat odhad (minuty)",

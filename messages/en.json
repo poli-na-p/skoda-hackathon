@@ -144,7 +144,8 @@
       "cache": "reviewed mission cache",
       "claude": "Claude",
       "offline": "offline generator",
-      "diff": "change detection"
+      "diff": "change detection",
+      "llm": "free LLM API"
     },
     "est": "Estimated time",
     "estOverride": "Override estimate (minutes)",
