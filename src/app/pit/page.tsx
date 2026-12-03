@@ -1,92 +1,87 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { CarSvg } from "@/components/CarSvg";
-import { CAR_PARTS } from "@/lib/progress";
+import { GarageCar, type Callout, type PartState } from "@/components/CarSvg";
+import { CAR_PARTS, type CarPartKey } from "@/lib/progress";
 import { requirePage } from "@/server/auth/session";
-import { getPitData } from "@/server/pilot/dashboard";
+import { db } from "@/server/db";
+import { getGarage } from "@/server/pilot/garage";
 
-export default async function PitWall() {
+export default async function GaragePage() {
   const user = await requirePage("progress:self");
   const t = await getTranslations();
-  const d = await getPitData(user.profileId!, await getLocale());
-  const name = d.profile.preferredName || t("pit.defaultName");
+  const g = await getGarage(db, user.profileId!, await getLocale());
+  const usedParts = new Set(g.stages.map((s) => s.part));
+  const states = Object.fromEntries(
+    [...CAR_PARTS, "SPOILER"].map((p) => {
+      const key = p as CarPartKey;
+      const state: PartState = key === "SPOILER" ? (g.spoiler ? "installed" : "missing") : g.installed.has(key) ? "installed" : g.current?.part === key ? "next" : "missing";
+      return [key, usedParts.has(key) || key === "SPOILER" ? state : "missing"];
+    }),
+  ) as Record<CarPartKey, PartState>;
+  const callouts: Callout[] = [];
+  if (g.current) callouts.push({ part: g.current.part, tone: "next", title: `${t(`pit.parts.${g.current.part}`)} · ${t("garage.nextPart")}`, subtitle: `„${g.current.title}“ ${g.current.done}/${g.current.total}` });
+  callouts.push({ part: "SPOILER", tone: g.spoiler ? "installed" : "bonus", title: `${t("pit.parts.SPOILER")} · ${t("garage.bonus")}`, subtitle: t("garage.optionalMission") });
+  const partsTotal = Math.min(CAR_PARTS.length, g.stages.length) || CAR_PARTS.length;
+  const fuelPct = g.current && g.current.xpTotal ? g.current.xpDone / g.current.xpTotal : 1;
+  const stagesDone = g.stages.filter((s) => s.complete).length;
+
+  const menu = [
+    { href: "/pit/garage", label: t("garage.customize"), sub: t("garage.customizeSub") },
+    { href: "/pit/missions", label: t("garage.route"), sub: t("garage.routeSub", { done: stagesDone, total: g.stages.length }) },
+    { href: "/pit/stk", label: t("garage.stk"), sub: t("garage.stkSub"), accent: true },
+    { href: "/pit/skopilot", label: t("garage.skopilot"), sub: t("garage.skopilotSub") },
+  ];
+
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
-      <section className="card lg:col-span-2">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="h1">{t("pit.greeting", { name })}</h1>
-            {d.model && <p className="mt-1 text-sm text-mute">{t("pit.model", { name: d.model.name, year: d.model.year })}</p>}
-          </div>
-          <div className="min-w-[220px] flex-1 sm:max-w-xs">
-            <div className="flex items-baseline justify-between">
-              <span className="text-lg font-bold text-volt">{t("pit.level", { level: d.level })}</span>
-              <span className="chip">{t("pit.partsCurrency", { count: d.profile.parts })}</span>
-            </div>
-            <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={d.xp.current} aria-valuemax={d.xp.needed}>
-              <div className="h-full rounded-full bg-volt" style={{ width: `${(d.xp.current / d.xp.needed) * 100}%` }} />
-            </div>
-            <p className="mt-1 text-xs text-mute">{t("pit.xp", d.xp)}</p>
-          </div>
+    <div className="card overflow-hidden p-0">
+      <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-[1.6fr_1fr]">
+        <div className="min-w-0">
+          <GarageCar states={states} callouts={callouts} className="w-full" />
+          {g.model && <p className="text-center text-xs text-mute">{t("garage.model", { name: g.model.name, year: g.model.year })}</p>}
         </div>
-      </section>
-
-      <section className="card">
-        <div className="flex items-center justify-between">
-          <h2 className="h2">{t("pit.car")}</h2>
-          <span className="text-sm text-mute">{t("pit.partsDone", { done: d.done, total: d.total })}</span>
-        </div>
-        <CarSvg fill={d.car.fill} className="mx-auto my-3 w-full max-w-md" />
-        <div className="flex gap-1" aria-label={t("pit.carProgress", { pct: d.car.pct })}>
-          {CAR_PARTS.map((p, i) => (
-            <div key={p} className="min-w-0 flex-1">
-              <div className="h-2 overflow-hidden rounded-full bg-white/10">
-                <div className="h-full bg-volt transition-all" style={{ width: `${d.car.fill[i] * 100}%` }} />
-              </div>
-              <p className={`mt-1 truncate text-center text-[10px] sm:text-xs ${d.car.fill[i] > 0 ? "text-ink" : "text-mute/70"}`}>{t(`pit.parts.${p}`)}</p>
+        <nav className="flex flex-col gap-2.5" aria-label={t("nav.garageHome")}>
+          {g.next ? (
+            <Link href={`/pit/missions/${g.next.mission.id}`} className="rounded-2xl bg-volt p-4 text-pit-950 shadow-[0_0_30px_rgba(120,250,174,0.35)] transition hover:bg-volt-dim">
+              <span className="display block text-lg font-bold uppercase">▶ {t("garage.continue")}</span>
+              <span className="mt-1 block text-xs font-medium">{t("garage.continueSub", { level: g.level, topic: g.current!.title, n: g.nextIndex, total: g.current!.total })}</span>
+            </Link>
+          ) : (
+            <div className="rounded-2xl bg-volt p-4 text-pit-950">
+              <span className="display block text-lg font-bold uppercase">{t("garage.allDone")}</span>
+              <span className="mt-1 block text-xs font-medium">{t("garage.allDoneSub")}</span>
             </div>
+          )}
+          {menu.map((m) => (
+            <Link key={m.href} href={m.href} className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-pit-950/50 px-4 py-3 transition hover:border-volt/50">
+              <span className="display text-sm font-semibold uppercase">{m.label}</span>
+              <span className={`text-right text-xs ${m.accent ? "font-semibold text-amber-300" : "text-mute"}`}>{m.sub}</span>
+            </Link>
           ))}
+        </nav>
+      </div>
+      <dl className="grid grid-cols-2 gap-4 border-t border-white/10 bg-pit-950/40 p-4 sm:grid-cols-4 sm:p-6">
+        <div className="col-span-2 sm:col-span-1">
+          <dt className="text-[10px] uppercase tracking-widest text-mute">{t("garage.fuel", { level: g.level + 1 })}</dt>
+          <dd className="mt-1.5">
+            <div className="flex gap-1" role="progressbar" aria-valuenow={Math.round(fuelPct * 100)} aria-valuemax={100}>
+              {Array.from({ length: 10 }, (_, i) => <span key={i} className={`h-2.5 flex-1 rounded-sm ${i < Math.round(fuelPct * 10) ? "bg-volt" : "bg-white/10"}`} />)}
+            </div>
+            <span className="display mt-1 block text-xs">{t("garage.fuelValue", { current: g.current?.xpDone ?? 0, total: g.current?.xpTotal ?? 0 })}</span>
+          </dd>
         </div>
-        <p className="mt-3 text-sm font-medium text-volt">{d.car.complete ? t("pit.carComplete") : t("pit.carProgress", { pct: d.car.pct })}</p>
-      </section>
-
-      <section className="card flex flex-col gap-3">
-        <h2 className="h2">{t("pit.nextUp")}</h2>
-        {d.next ? (
-          <>
-            <p className="text-mute">{t("pit.nextUpText", { title: d.next.mission.title, part: t(`pit.parts.${d.nextPart}`), minutes: d.next.minutes })}</p>
-            <Link href={`/pit/missions/${d.next.mission.id}`} className="btn-primary self-start">{t("pit.start")} →</Link>
-          </>
-        ) : (
-          <p className="text-mute">{t("pit.allDone")}</p>
-        )}
-      </section>
-
-      <section className="card lg:col-span-2">
-        <h2 className="h2 mb-3">{t("pit.thisWeek")}</h2>
-        {d.thisWeek.length === 0 ? (
-          <p className="text-mute">{t("pit.thisWeekEmpty")}</p>
-        ) : (
-          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {d.thisWeek.map((s) => (
-              <li key={s.slotKey} className="min-w-0">
-                <Link href={`/pit/missions/${s.mission.id}`} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 transition hover:border-volt/50">
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm ${s.completed ? "bg-volt text-pit-950" : "bg-white/10"}`} aria-hidden>{s.completed ? "✓" : "▶"}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">{s.mission.title}</span>
-                    <span className="text-xs text-mute">
-                      {t(`missions.type.${s.mission.type}`)} · {t("pit.minutes", { count: s.minutes })} · {t("pit.xpReward", { xp: s.mission.xp })}
-                      {s.weekStart.getTime() < d.currentWeekStart && !s.completed && ` · ${t("pit.carriedOver")}`}
-                    </span>
-                  </span>
-                  <span className={`chip ${s.completed ? "border-volt/40 text-volt" : ""}`}>{s.completed ? t("pit.done") : t("pit.open")}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-      <p className="text-center text-xs text-mute/70 lg:col-span-2">{t("common.duck")}</p>
+        <div>
+          <dt className="text-[10px] uppercase tracking-widest text-mute">{t("garage.km")}</dt>
+          <dd className="display mt-1 text-2xl font-bold">{g.km.toLocaleString(await getLocale() === "cs" ? "cs-CZ" : "en-GB")} <span className="text-xs font-normal text-mute">{t("garage.kmUnit")}</span></dd>
+        </div>
+        <div>
+          <dt className="text-[10px] uppercase tracking-widest text-mute">{t("garage.parts")}</dt>
+          <dd className="display mt-1 text-2xl font-bold">{g.installed.size} <span className="text-xs font-normal text-mute">/ {partsTotal}</span></dd>
+        </div>
+        <div>
+          <dt className="text-[10px] uppercase tracking-widest text-mute">{t("garage.onRoad")}</dt>
+          <dd className="display mt-1 text-2xl font-bold text-amber-300">{g.activeDays} <span className="text-xs font-normal text-mute">{t("garage.activeDays")}</span></dd>
+        </div>
+      </dl>
     </div>
   );
 }

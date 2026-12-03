@@ -4,14 +4,12 @@ import { requirePage } from "@/server/auth/session";
 
 export default async function HrLayout({ children }: { children: React.ReactNode }) {
   await requirePage("content:read");
-  const t = await getTranslations("nav");
+  const t = await getTranslations();
   const items = [
-    { href: "/hr", label: t("library"), icon: "📚" },
-    { href: "/hr/upload", label: t("upload"), icon: "⬆️" },
-    { href: "/hr/journeys", label: t("journeys"), icon: "🛣️" },
-    { href: "/hr/challenges", label: t("challenges"), icon: "🎯" },
-    { href: "/hr/stats", label: t("stats"), icon: "📊" },
-    { href: "/hr/audit", label: t("audit"), icon: "🧾" },
+    { href: "/hr", label: t("nav.documents"), icon: "📄" },
+    { href: "/hr/journeys", label: t("nav.routes"), icon: "🛣️" },
+    { href: "/hr/challenges", label: t("nav.missionsParts"), icon: "🔩" },
+    { href: "/hr/stats", label: t("nav.analytics"), icon: "📊" },
   ];
-  return <AppShell home="/hr" items={items} badge="HR">{children}</AppShell>;
+  return <AppShell home="/hr" items={items} badge={t("pitstop.brand")}>{children}</AppShell>;
 }

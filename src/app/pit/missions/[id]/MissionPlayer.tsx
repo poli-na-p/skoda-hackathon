@@ -128,9 +128,9 @@ export function MissionPlayer(props: { missionId: string; type: string; alreadyD
       {result && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-pit-950/80 p-4 backdrop-blur" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
           <div className="card animate-pop w-full max-w-sm text-center">
-            <div className="text-5xl" aria-hidden>{result.part ? "🔧" : "🏁"}</div>
-            <h2 id="celebrate-title" className="h1 mt-2 text-volt">{result.part ? t("celebrateTitle") : t("celebrateNoPart")}</h2>
-            {result.part && <p className="mt-2 text-lg font-semibold">{t("celebratePart", { part: tp(`parts.${result.part}`) })}</p>}
+            <div className="text-5xl" aria-hidden>{result.partInstalled ? "🔧" : "🏁"}</div>
+            <h2 id="celebrate-title" className="h1 mt-2 text-volt">{result.partInstalled ? t("celebrateTitle") : t("celebrateNoPart")}</h2>
+            {result.part && result.stageTotal > 0 && <p className="mt-2 text-lg font-semibold">{t("celebrateProgress", { part: tp(`parts.${result.part}`), done: result.stageDone, total: result.stageTotal })}</p>}
             {!result.already && <p className="mt-2 text-mute">{t("celebrateXp", { xp: result.xpGained, parts: result.partsGained })}</p>}
             {result.total > 0 && <p className="text-sm text-mute">{t("celebrateScore", { score: result.score, total: result.total })}</p>}
             {result.leveledUp && <p className="mt-2 font-semibold text-flag">{t("levelUp", { level: result.level })}</p>}
