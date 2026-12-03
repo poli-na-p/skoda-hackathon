@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/server/db";
 import { requirePage } from "@/server/auth/session";
-import { publishDocumentAction } from "@/server/actions/hr";
+import { publishDocumentAction, updateMissionAction } from "@/server/actions/hr";
 
 export default async function DocumentPage({ params }: { params: Promise<{ id: string }> }) {
   await requirePage("content:read");
@@ -60,6 +60,24 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
             <ul className="list-inside list-disc text-sm text-ink/90">{m.checklist.map((c, i) => <li key={i}>{c}</li>)}</ul>
           )}
           {m.type === "REFLECTION" && <p className="rounded-lg bg-white/5 p-3 text-sm">{m.body}</p>}
+          <details className="rounded-xl border border-white/10 p-3 text-sm">
+            <summary className="cursor-pointer font-medium text-volt">✎ {t("editMission")}</summary>
+            <form action={updateMissionAction.bind(null, m.id)} className="mt-3 space-y-3">
+              <label className="block">
+                <span className="text-xs text-mute">{t("missionTitle")}</span>
+                <input name="title" defaultValue={m.title} required maxLength={200} className="input mt-1 w-full" />
+              </label>
+              <label className="block">
+                <span className="text-xs text-mute">{t("goal")}</span>
+                <textarea name="goal" defaultValue={m.goal} rows={2} maxLength={1000} className="input mt-1 w-full" />
+              </label>
+              <label className="block">
+                <span className="text-xs text-mute">{t("body")}</span>
+                <textarea name="body" defaultValue={m.body} rows={5} maxLength={8000} className="input mt-1 w-full" />
+              </label>
+              <button className="btn-primary">{t("saveMission")}</button>
+            </form>
+          </details>
           {m.questions.map((q, i) => (
             <div key={q.id} className="rounded-xl border border-white/10 p-3 text-sm">
               <p className="font-medium">{t("question", { n: i + 1 })}: {q.prompt}</p>

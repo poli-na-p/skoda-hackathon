@@ -186,7 +186,7 @@
     "saveMission": "Uložit misi",
     "saved": "Uloženo.",
     "journeysTitle": "Cesty",
-    "journeysSubtitle": "Cesta je seřazený seznam hlavních misí. Přidávejte, nahrazujte nebo přesouvejte mise a nastavte délku onboardingu.",
+    "journeysSubtitle": "Pořadí témat na trase každého pilota. Posuňte téma nahoru nebo dolů a všechny trasy se přeplánují. Povinná témata jsou vždy první. Téma přidáte nahráním, nahradíte nahráním nové verze a texty misí upravíte na stránce dokumentu.",
     "duration": "Délka onboardingu (dny)",
     "roleOverrides": "Délka podle role (dny)",
     "defaultJourney": "Výchozí cesta",
