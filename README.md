@@ -102,6 +102,7 @@ The e2e mission test completes one real mission for the `pilot` account.
 **Pilot**
 - **Garage (`/pit`):** the car with installed, next and missing parts, a Continue button, and a menu with Route map, Tuning (coming soon) and Škopilot. Stats: level, km driven, parts and active days.
 - **First-run question:** on the first visit the garage asks "first time leading a team, or experienced?". First-time leaders get the full route at about 2 h a week. Experienced leaders get only the mandatory topics at about 1 h a week; the other topics become optional side quests.
+- **Races and leaderboard (`/pit/races`):** an anonymous leaderboard (callsign, Škoda model car, level, km, wins, best race) and ghost races between pilots. A race is 5 quiz questions from the published missions against the clock; each wrong answer adds 8 s. You race the recorded run (ghost) of another pilot, and your run becomes a ghost for the next one. Answers are checked on the server; a win gives 20 XP, a finish 5 XP, for the first 3 races a day. On first use the app adds 12 sample rival pilots (marked synthetic, no accounts) so there is always someone to race. Code: `src/server/races/service.ts`. Cars are placeholder drawings, not official Škoda art.
 - **Škopilot (`/pit/skopilot`):** ask a work question and get the best-matching quotes from the loaded documents, each with its source file and slide/page. Keyword search (BM25, accents ignored) in `src/server/skopilot/search.ts`; no AI or API key, so it never invents an answer.
 - **Route map (`/pit/missions`):** a road with one stop per topic and your car at the current stop, the mission formats (live or coming soon, from `config/mission-formats.json`), and every stop's missions.
 - **Mission page:** the topic's video (if there is one), reading content, quiz with answer checking, explanation and source quote, real-life activity checklist or reflection, and a "part installed" celebration.
@@ -148,7 +149,7 @@ Two layers enforce this:
 1. `src/middleware.ts` checks every `/api` path against the policy table in `src/server/policy.ts`, using the role signed into the session token.
 2. Every page and server action checks the same policy against the user loaded from the database.
 
-The policy has no action that reads another person's progress, and `tests/unit/policy.test.ts` checks this. Public views (planned leaderboard and races) will use only the `PublicPilot` table, which has a random callsign and no link to identity in the API.
+The policy has no action that reads another person's progress, and `tests/unit/policy.test.ts` checks this. The public views (leaderboard and races) use only the `PublicPilot` table, which has a random callsign and no link to identity in the API.
 
 Auth sits behind an `AuthProvider` interface (`src/server/auth/providers.ts`). The dev login is active, and an Entra ID provider is stubbed out for later.
 
@@ -161,8 +162,6 @@ The car art is placeholder SVG made for this project. Model names are used for t
 This is an MVP. These features are designed (the data model is already in `prisma/schema.prisma`) but not built yet. They are the roadmap:
 
 - Tuning with lootboxes: managers who want to tune their car complete side quests and earn lootboxes with customization items (pity timer, duplicate protection, crafting)
-- Anonymous leaderboard ("pilots near your level")
-- Ghost races
 - Side quests, weekly challenges and seasonal events
 - More personalisation (preferred name, department, custom weekly budget), profile settings and data deletion
 
