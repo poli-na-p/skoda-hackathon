@@ -126,26 +126,14 @@ The car art is placeholder SVG made for this project. Model names are used for t
 
 This is an MVP. These features are designed (the data model is already in `prisma/schema.prisma`) but not built yet. They are the roadmap:
 
-- Lootboxes (pity timer, duplicate protection, crafting) and the customization item database
-- Tuning (equip items, preview the car)
+- Tuning with lootboxes: managers who want to tune their car complete side quests and earn lootboxes with customization items (pity timer, duplicate protection, crafting)
 - Anonymous leaderboard ("pilots near your level")
 - Ghost races
-- Reminders for recurring tasks (RRULE, in-app and email). Recurring documents already create reminder records, but nothing sends them yet.
-- Tagging, archiving and mission editing in the HR UI. HR can already upload a document or a new version at `/hr/upload` (missions are generated as drafts, then HR publishes them).
-- Content API (`POST /api/content`) and webhooks for external content sources
 - Side quests, weekly challenges and seasonal events
 - First-run personalisation (preferred name, department, weekly budget), profile settings and data deletion
-- HR journey management and aggregated mission stats
 
 Other limitations:
 - Offline missions are plainer than LLM-written ones (fill-the-gap questions).
 - Image-only files (PNG summaries, `Company_Culture_EN_CZ.pdf`, the `Shrnutí` decks) and the `.xlsx` self-assessment are not read.
 - The pilot test account has no department or role set by default (`APP_PILOT_DEPARTMENT`, `APP_PILOT_ROLE`), so the role-specific document (`tariff-leadership`) is filtered out of its journey.
 - Topics that exist in only one language are shown in that language.
-
-## Working with Git
-
-- Commit and push regularly so the team can share and recover its work.
-- Before committing, use `git status` and `git diff` to review changes. Check for secrets, raw data and generated files.
-- Commit the code, configuration, prompts, dependency lock files and instructions needed to reproduce the project. Do not rely on local-only settings.
-- If a secret is committed, tell the organizers and revoke or rotate it. Removing it in a later commit does not remove it from Git history.
