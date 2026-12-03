@@ -1,0 +1,17 @@
+{
+  "_note": "App settings. Onboarding duration is per journey, with optional per-role overrides (days).",
+  "journeys": [
+    {
+      "key": "new-leader",
+      "nameEn": "New leader onboarding",
+      "nameCs": "Onboarding nového lídra",
+      "durationDays": 180,
+      "roleOverrides": { "team-leader": 180, "department-head": 240 },
+      "isDefault": true
+    }
+  ],
+  "weeklyBudgetOptions": [60, 120, 240],
+  "defaultWeeklyBudgetMin": 120,
+  "departments": ["production", "technical-development", "procurement", "finance", "it", "sales", "hr", "logistics", "quality"],
+  "roles": ["team-leader", "department-head", "project-lead"]
+}

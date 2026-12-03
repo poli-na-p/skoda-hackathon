@@ -1,0 +1,133 @@
+{
+  "_note": "Maps the files in data/raw/ to documents. Each group is one topic; `files` lists its language versions. Files not listed here are ignored by make ingest. Topics: leadership, strategy, transition, finance, culture, team-development, hr-processes, digital-tools, communication, legal-safety.",
+  "groups": [
+    {
+      "key": "team-manual",
+      "topic": "team-development",
+      "mandatory": true,
+      "priority": 3,
+      "title": { "en": "Team manual workshop", "cs": "Workshop týmový manuál" },
+      "files": {
+        "en": ["Onboarding - WS team manual.pptx", "Commentary - WS team manual.docx"],
+        "cs": ["Onboarding - WS týmový manuál.pptx", "Komentář - WS týmový manuál.docx"]
+      }
+    },
+    {
+      "key": "new-hire",
+      "topic": "hr-processes",
+      "mandatory": true,
+      "priority": 2,
+      "title": { "en": "Hiring a new team member" },
+      "files": { "en": ["Onboarding - new hire.pptx", "Commentary - new hire.docx"] }
+    },
+    {
+      "key": "conflict-resolution",
+      "topic": "leadership",
+      "mandatory": true,
+      "priority": 2,
+      "title": { "en": "Problem and conflict resolution in the team", "cs": "Řešení problémů a konfliktů v týmu" },
+      "files": {
+        "en": ["Onboarding - problem and conflict resolution in the team.pptx", "Commentary - problem and conflict resolution in the team.docx"],
+        "cs": ["Komentář - řešení problémů a konfliktů v týmu.docx"]
+      }
+    },
+    {
+      "key": "vacation",
+      "topic": "hr-processes",
+      "mandatory": true,
+      "priority": 2,
+      "recurring": true,
+      "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=15",
+      "reminderLeadDays": 21,
+      "title": { "en": "Vacation planning", "cs": "Plánování dovolené" },
+      "files": {
+        "en": ["Onboarding - vacation.pptx", "Commentary - vacation.docx"],
+        "cs": ["Komentář - dovolená.docx"]
+      }
+    },
+    {
+      "key": "company-holiday",
+      "topic": "legal-safety",
+      "mandatory": true,
+      "priority": 1,
+      "recurring": true,
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
+      "reminderLeadDays": 30,
+      "title": { "en": "Company-wide holiday", "cs": "Hromadná dovolená" },
+      "files": {
+        "en": ["Onboarding - company-wide holiday.pptx", "Commentary - company-wide holiday.docx"],
+        "cs": ["Komentář - hromadná dovolená.docx"]
+      }
+    },
+    {
+      "key": "behaviour-model",
+      "topic": "culture",
+      "mandatory": true,
+      "priority": 3,
+      "title": { "en": "Our values and behavioural model" },
+      "files": { "en": ["Intro_ 1st part_Behavio Internal.pdf", "How 2nd part_Behavio Internal_Final.pdf", "Company_Culture_EN_new.pdf"] }
+    },
+    {
+      "key": "requirement-profile",
+      "topic": "leadership",
+      "mandatory": true,
+      "priority": 1,
+      "title": { "en": "Requirement profile for leaders" },
+      "files": { "en": ["requirement profie_PDF_EN.pdf"] }
+    },
+    {
+      "key": "summer-restart",
+      "topic": "transition",
+      "mandatory": false,
+      "recurring": true,
+      "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=15",
+      "reminderLeadDays": 14,
+      "title": { "en": "Manager's summer restart", "cs": "Manažerský letní restart" },
+      "files": {
+        "en": ["Onboarding - manager's summer restart.pptx", "Commentary - manager's summer restart.docx"],
+        "cs": ["Komentář - manažerský letní restart.docx"]
+      }
+    },
+    {
+      "key": "summer-team-ws",
+      "topic": "team-development",
+      "mandatory": false,
+      "recurring": true,
+      "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1",
+      "reminderLeadDays": 21,
+      "title": { "en": "Summer team workshop", "cs": "Letní týmový workshop" },
+      "files": {
+        "en": ["Onboarding - summer team WS.pptx", "Commentary - summer team WS.docx"],
+        "cs": ["Komentář - letní týmový WS.docx"]
+      }
+    },
+    {
+      "key": "pre-christmas",
+      "topic": "team-development",
+      "mandatory": false,
+      "recurring": true,
+      "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=20",
+      "reminderLeadDays": 21,
+      "title": { "en": "Pre-Christmas team meeting", "cs": "Předvánoční setkání s týmem" },
+      "files": {
+        "en": ["Onboarding - pre-christmas team meeting.pptx", "Commentary - pre-christmas team meeting.docx"],
+        "cs": ["Komentář - předvánoční setkání s týmem.docx"]
+      }
+    },
+    {
+      "key": "management-development",
+      "topic": "team-development",
+      "mandatory": false,
+      "title": { "cs": "Personální rozvoj do managementu" },
+      "files": { "cs": ["Personální rozvoj do managementu_informace v kostce_final_new.pdf"] }
+    },
+    {
+      "key": "tariff-leadership",
+      "topic": "team-development",
+      "mandatory": false,
+      "roles": ["team-leader"],
+      "title": { "cs": "Proces rozvoje vedení v tarifu" },
+      "files": { "cs": ["Prezentace-proces vedení v tarifu_08_2024.pdf"] }
+    }
+  ]
+}

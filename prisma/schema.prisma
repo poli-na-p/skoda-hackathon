@@ -1,0 +1,501 @@
+// Pit Lane data model.
+// Privacy rule: PublicPilot is the only table exposed by public views
+// (leaderboard, races). It has no foreign key to User. The private link
+// lives on PilotProfile.publicPilotId and is never returned by the API.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PILOT
+  HR
+}
+
+enum MissionKind {
+  MAIN
+  SIDE
+}
+
+enum MissionType {
+  QUIZ
+  SCENARIO
+  CHECKLIST
+  FIND
+  REFLECTION
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum DocStatus {
+  PROCESSING
+  READY
+  FAILED
+  ARCHIVED
+}
+
+enum CarPart {
+  CHASSIS
+  ENGINE
+  SUSPENSION
+  BODY
+  INTERIOR
+  ELECTRONICS
+  FINISH
+}
+
+enum ItemCategory {
+  PAINT
+  WHEELS
+  RIMS
+  SPOILER
+  DECALS
+  INTERIOR
+  LIGHTS
+  EXHAUST
+  LICENSE_PLATE
+  TRAIL
+}
+
+enum Rarity {
+  COMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+enum ChallengeType {
+  WEEKLY
+  SEASONAL
+}
+
+enum ReminderSource {
+  HR_DOCUMENT
+  OWN
+}
+
+// ---------- Identity ----------
+
+model User {
+  id           String        @id @default(cuid())
+  username     String        @unique
+  passwordHash String?
+  ssoSubject   String?       @unique
+  role         Role
+  locale       String?
+  createdAt    DateTime      @default(now())
+  profile      PilotProfile?
+  auditLogs    AuditLog[]
+}
+
+model PilotProfile {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  setupDone       Boolean   @default(false)
+  preferredName   String    @default("")
+  department      String?
+  roleTag         String?
+  interests       String[]
+  weeklyBudgetMin Int       @default(120)
+  carName         String?
+  helmet          Json      @default("{}")
+  loadout         Json      @default("{}")
+  journeyId       String?
+  journey         Journey?  @relation(fields: [journeyId], references: [id])
+  startDate       DateTime  @default(now())
+  hireDate        DateTime?
+  xp              Int       @default(0)
+  parts           Int       @default(0)
+  pityCounter     Int       @default(0)
+  streakWeeks     Int       @default(0)
+  streakFreezes   Int       @default(1)
+  lastActiveWeek  String?
+  graduatedAt     DateTime?
+  // Private link to the anonymous projection. Never serialised to clients.
+  publicPilotId   String    @unique
+  publicPilot     PublicPilot @relation(fields: [publicPilotId], references: [id])
+
+  progress      MissionProgress[]
+  schedule      ScheduleEntry[]
+  inventory     InventoryItem[]
+  lootboxes     Lootbox[]
+  reminders     Reminder[]
+  notifications Notification[]
+  challenges    ChallengeProgress[]
+  raceResults   RaceResult[]
+  rewardLedger  DailyRewardLedger[]
+}
+
+// Anonymous projection used by the leaderboard and races.
+model PublicPilot {
+  id          String       @id @default(cuid())
+  callsign    String       @unique
+  level       Int          @default(1)
+  xp          Int          @default(0)
+  progressPct Int          @default(0)
+  modelKey    String
+  carClass    Int          @default(1)
+  loadout     Json         @default("{}")
+  stats       Json         @default("{}")
+  isSynthetic Boolean      @default(false)
+  updatedAt   DateTime     @updatedAt
+  profile     PilotProfile?
+  ghostRuns   GhostRun[]
+}
+
+// ---------- Configuration ----------
+
+model Journey {
+  id            String         @id @default(cuid())
+  key           String         @unique
+  nameEn        String
+  nameCs        String
+  durationDays  Int            @default(180)
+  // { "<roleTag>": <days> } per-role duration overrides.
+  roleOverrides Json           @default("{}")
+  isDefault     Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+  items         JourneyItem[]
+  pilots        PilotProfile[]
+}
+
+// Ordered list of mission slots in a journey (HR can add, replace, move).
+model JourneyItem {
+  id        String  @id @default(cuid())
+  journeyId String
+  journey   Journey @relation(fields: [journeyId], references: [id], onDelete: Cascade)
+  slotKey   String
+  order     Int
+
+  @@unique([journeyId, slotKey])
+}
+
+model SkodaModel {
+  key      String @id
+  name     String
+  year     String
+  minLevel Int    @unique
+  carClass Int
+  order    Int
+  asset    String
+  blurbEn  String
+  blurbCs  String
+}
+
+// ---------- Content ----------
+
+model Document {
+  id               String            @id @default(cuid())
+  // Documents with the same groupKey are language versions of one source.
+  groupKey         String
+  title            String
+  language         String
+  topic            String
+  departments      String[]
+  roles            String[]
+  mandatory        Boolean           @default(false)
+  recurring        Boolean           @default(false)
+  rrule            String?
+  reminderLeadDays Int               @default(14)
+  priority         Int               @default(0)
+  status           DocStatus         @default(PROCESSING)
+  sourceType       String            @default("manual")
+  sourceRef        String?
+  currentVersion   Int               @default(0)
+  error            String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  archivedAt       DateTime?
+  versions         DocumentVersion[]
+  missions         Mission[]
+  reminders        Reminder[]
+
+  @@unique([groupKey, language])
+}
+
+model DocumentVersion {
+  id            String   @id @default(cuid())
+  documentId    String
+  document      Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  version       Int
+  contentHash   String
+  files         Json
+  text          String
+  changeSummary String?
+  createdAt     DateTime @default(now())
+  chunks        Chunk[]
+  missions      Mission[]
+
+  @@unique([documentId, version])
+}
+
+model Chunk {
+  id         String          @id @default(cuid())
+  versionId  String
+  version    DocumentVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  index      Int
+  text       String
+  sourceFile String
+  locator    String
+  questions  Question[]
+
+  @@unique([versionId, index])
+}
+
+model Mission {
+  id           String          @id @default(cuid())
+  documentId   String
+  document     Document        @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  versionId    String
+  version      DocumentVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  // Shared by all language versions of the same mission.
+  slotKey      String
+  order        Int             @default(0)
+  kind         MissionKind     @default(MAIN)
+  type         MissionType
+  language     String
+  title        String
+  goal         String
+  summary      String
+  body         String          @default("")
+  checklist    String[]
+  estMinutes   Int
+  estOverride  Int?
+  difficulty   Int             @default(1)
+  tags         String[]
+  carPart      CarPart?
+  xp           Int             @default(50)
+  status       ContentStatus   @default(DRAFT)
+  isChangeQuest Boolean        @default(false)
+  generator    String          @default("offline")
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  questions    Question[]
+  progress     MissionProgress[]
+
+  @@unique([versionId, slotKey])
+  @@index([slotKey])
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  missionId   String
+  mission     Mission  @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  order       Int
+  prompt      String
+  options     String[]
+  correctIndex Int
+  explanation String
+  chunkId     String?
+  chunk       Chunk?   @relation(fields: [chunkId], references: [id], onDelete: SetNull)
+  sourceQuote String
+}
+
+// ---------- Progress (pilot-only data; never readable by HR) ----------
+
+model MissionProgress {
+  id          String       @id @default(cuid())
+  profileId   String
+  profile     PilotProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  missionId   String
+  mission     Mission      @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  slotKey     String
+  versionNo   Int
+  score       Int          @default(0)
+  answers     Json         @default("[]")
+  reflection  String?
+  rating      Int?
+  durationSec Int          @default(0)
+  completedAt DateTime     @default(now())
+
+  @@unique([profileId, slotKey])
+  @@index([slotKey])
+}
+
+model ScheduleEntry {
+  id        String       @id @default(cuid())
+  profileId String
+  profile   PilotProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  slotKey   String
+  weekIndex Int
+  weekStart DateTime
+  kind      MissionKind
+
+  @@unique([profileId, slotKey])
+}
+
+// ---------- Garage ----------
+
+model CustomizationItem {
+  id          String       @id
+  category    ItemCategory
+  rarity      Rarity
+  nameEn      String
+  nameCs      String
+  asset       String
+  statSpeed   Int          @default(0)
+  statGrip    Int          @default(0)
+  statBoost   Int          @default(0)
+  craftCost   Int
+  inventory   InventoryItem[]
+  lootboxes   Lootbox[]
+}
+
+model InventoryItem {
+  id         String            @id @default(cuid())
+  profileId  String
+  profile    PilotProfile      @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  itemId     String
+  item       CustomizationItem @relation(fields: [itemId], references: [id])
+  source     String
+  obtainedAt DateTime          @default(now())
+
+  @@unique([profileId, itemId])
+}
+
+model Lootbox {
+  id           String             @id @default(cuid())
+  profileId    String
+  profile      PilotProfile       @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  source       String
+  createdAt    DateTime           @default(now())
+  openedAt     DateTime?
+  itemId       String?
+  item         CustomizationItem? @relation(fields: [itemId], references: [id])
+  duplicate    Boolean            @default(false)
+  partsGranted Int                @default(0)
+}
+
+// ---------- Challenges and events ----------
+
+model Challenge {
+  id              String              @id @default(cuid())
+  type            ChallengeType
+  titleEn         String
+  titleCs         String
+  descEn          String
+  descCs          String
+  startsAt        DateTime
+  endsAt          DateTime
+  // missions | side_quests | races | race_wins
+  goalType        String
+  goalCount       Int
+  rewardLootboxes Int                 @default(1)
+  rewardXp        Int                 @default(100)
+  slotKeys        String[]
+  createdAt       DateTime            @default(now())
+  progress        ChallengeProgress[]
+}
+
+model ChallengeProgress {
+  id          String       @id @default(cuid())
+  profileId   String
+  profile     PilotProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  challengeId String
+  challenge   Challenge    @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  count       Int          @default(0)
+  claimedAt   DateTime?
+
+  @@unique([profileId, challengeId])
+}
+
+// ---------- Reminders ----------
+
+model Reminder {
+  id           String         @id @default(cuid())
+  profileId    String
+  profile      PilotProfile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  source       ReminderSource
+  documentId   String?
+  document     Document?      @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  title        String
+  rrule        String
+  leadDays     Int            @default(7)
+  nextAt       DateTime?
+  snoozedUntil DateTime?
+  lastSentFor  DateTime?
+  channels     String[]       @default(["in_app", "email"])
+  active       Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+
+  @@unique([profileId, documentId])
+}
+
+model Notification {
+  id        String       @id @default(cuid())
+  profileId String
+  profile   PilotProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  kind      String
+  // i18n key + params, rendered in the reader's language.
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime     @default(now())
+}
+
+// ---------- Ghost races ----------
+
+model GhostRun {
+  id            String      @id @default(cuid())
+  publicPilotId String
+  publicPilot   PublicPilot @relation(fields: [publicPilotId], references: [id], onDelete: Cascade)
+  carClass      Int
+  statSnapshot  Json
+  correct       Int
+  total         Int
+  totalMs       Int
+  // Progress (0..1) per tick, for replaying the ghost.
+  timeline      Json
+  finishMs      Int
+  createdAt     DateTime    @default(now())
+
+  @@index([carClass])
+}
+
+model RaceResult {
+  id           String       @id @default(cuid())
+  profileId    String
+  profile      PilotProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  opponentRun  String
+  myRun        String
+  won          Boolean
+  xp           Int
+  parts        Int
+  lootbox      Boolean      @default(false)
+  createdAt    DateTime     @default(now())
+}
+
+// Caps rewards per day (races) to stop grinding.
+model DailyRewardLedger {
+  id        String       @id @default(cuid())
+  profileId String
+  profile   PilotProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  day       String
+  kind      String
+  count     Int          @default(0)
+
+  @@unique([profileId, day, kind])
+}
+
+// ---------- Governance ----------
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String
+  meta       Json     @default("{}")
+  createdAt  DateTime @default(now())
+}

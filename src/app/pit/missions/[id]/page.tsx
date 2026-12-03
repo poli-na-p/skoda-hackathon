@@ -1,0 +1,42 @@
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { db } from "@/server/db";
+import { requirePage } from "@/server/auth/session";
+import { MissionPlayer } from "./MissionPlayer";
+
+export default async function MissionPage({ params }: { params: Promise<{ id: string }> }) {
+  const user = await requirePage("progress:self");
+  const { id } = await params;
+  const t = await getTranslations("missions");
+  const mission = await db.mission.findFirst({
+    where: { id, status: "PUBLISHED" },
+    include: { questions: { orderBy: { order: "asc" }, include: { chunk: { select: { locator: true, sourceFile: true } } } }, document: { select: { title: true } } },
+  });
+  if (!mission) notFound();
+  const done = await db.missionProgress.findUnique({ where: { profileId_slotKey: { profileId: user.profileId!, slotKey: mission.slotKey } } });
+  return (
+    <article className="mx-auto max-w-3xl space-y-5">
+      <header className="card">
+        <p className="text-xs font-semibold uppercase tracking-wide text-volt">{t(`type.${mission.type}`)} · {mission.document.title}</p>
+        <h1 className="h1 mt-1">{mission.title}</h1>
+        <p className="mt-3 text-mute"><span className="font-semibold text-ink">{t("goal")}:</span> {mission.goal}</p>
+        {done && <p className="mt-3 rounded-lg bg-volt/10 p-3 text-sm text-volt">{t("alreadyDone")}</p>}
+      </header>
+      {(mission.body || mission.summary) && (
+        <section className="card">
+          <h2 className="h2 mb-2">{t("read")}</h2>
+          <div className="space-y-3 leading-relaxed text-ink/90">
+            {(mission.body || mission.summary).split(/\n{2,}/).map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
+          </div>
+        </section>
+      )}
+      <MissionPlayer
+        missionId={mission.id}
+        type={mission.type}
+        alreadyDone={!!done}
+        checklist={mission.checklist}
+        questions={mission.questions.map((q) => ({ prompt: q.prompt, options: q.options, correctIndex: q.correctIndex, explanation: q.explanation, sourceQuote: q.sourceQuote, locator: q.chunk ? `${q.chunk.sourceFile}, ${q.chunk.locator}` : null }))}
+      />
+    </article>
+  );
+}

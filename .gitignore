@@ -198,3 +198,10 @@ venv.bak/
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
+
+# ----- Pit Lane -----
+.next/
+next-env.d.ts
+test-results/
+playwright-report/
+.shots/
