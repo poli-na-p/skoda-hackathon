@@ -104,7 +104,9 @@ The e2e mission test completes one real mission for the `pilot` account.
 
 **HR admin**
 - **Library (`/hr`):** documents table. **Document preview:** missions, questions, correct answers and source quotes, with "Publish all drafts".
-- Routes, Missions & parts and Analytics are coming soon.
+- **Edit missions:** on a document page, each mission has an Edit form for its title, goal and reading text. Changes show up for pilots right away.
+- **Routes (`/hr/journeys`):** the topic order on every pilot's route. Move a topic up or down and all routes are replanned (mandatory topics stay first). Together with upload (add) and new versions (replace), this covers add, replace and move.
+- Missions & parts and Analytics are coming soon.
 
 **Everyone**
 - One login. The UI is in English and Czech, with notifications and the language switch in the header.
