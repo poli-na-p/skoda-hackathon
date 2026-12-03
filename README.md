@@ -96,6 +96,7 @@ The e2e mission test completes one real mission for the `pilot` account.
 
 **Pilot**
 - **Garage (`/pit`):** the car with installed, next and missing parts, a Continue button, and a menu with Route map, Tuning (coming soon) and Škopilot. Stats: level, km driven, parts and active days.
+- **First-run question:** on the first visit the garage asks "first time leading a team, or experienced?". First-time leaders get the full route at about 2 h a week. Experienced leaders get only the mandatory topics at about 1 h a week; the other topics become optional side quests.
 - **Škopilot (`/pit/skopilot`):** ask a work question and get the best-matching quotes from the loaded documents, each with its source file and slide/page. Keyword search (BM25, accents ignored) in `src/server/skopilot/search.ts`; no AI or API key, so it never invents an answer.
 - **Route map (`/pit/missions`):** a road with one stop per topic and your car at the current stop, the mission formats (live or coming soon, from `config/mission-formats.json`), and every stop's missions.
 - **Mission page:** the topic's video (if there is one), reading content, quiz with answer checking, explanation and source quote, real-life activity checklist or reflection, and a "part installed" celebration.
@@ -156,7 +157,7 @@ This is an MVP. These features are designed (the data model is already in `prism
 - Anonymous leaderboard ("pilots near your level")
 - Ghost races
 - Side quests, weekly challenges and seasonal events
-- First-run personalisation (preferred name, department, weekly budget), profile settings and data deletion
+- More personalisation (preferred name, department, custom weekly budget), profile settings and data deletion
 
 Other limitations:
 - Offline missions are plainer than LLM-written ones (fill-the-gap questions).

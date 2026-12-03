@@ -462,5 +462,13 @@
     "example1": "When do I plan vacation?",
     "example2": "How do I handle a conflict in my team?",
     "example3": "How do I hire a new team member?"
+  },
+  "welcome": {
+    "title": "Welcome to the pit, new pilot!",
+    "question": "One question to tune your route: is this your first time leading a team?",
+    "first": "First time as a leader",
+    "firstSub": "Full route with all topics, about 2 hours a week.",
+    "experienced": "I'm an experienced leader",
+    "experiencedSub": "Only the mandatory topics on your route, about 1 hour a week. The rest stays as optional side quests."
   }
 }
