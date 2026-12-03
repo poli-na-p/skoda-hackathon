@@ -4,8 +4,8 @@ Leader's Drive turns scattered HR onboarding material into one journey. Every ne
 
 ## Team & members
 
-- Team: TODO
-- Members: TODO
+- Team: District 42
+- Members: Polina Kuzmicheva, Zhuldyz Abisheva, Dilnaz Ibrayeva, Mykhailo Kodola, Oryna Siedina
 
 ## Prerequisites
 
