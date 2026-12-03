@@ -24,7 +24,11 @@ export async function replanPilot(db: PrismaClient, profileId: string, now = new
   const elapsed = Math.floor((now.getTime() - profile.startDate.getTime()) / DAY);
   const remaining = Math.max(MIN_REMAINING_DAYS, total - Math.max(0, elapsed));
   const from = new Date(Math.max(now.getTime(), profile.startDate.getTime()));
-  const open = catalog.main.filter((s) => !s.completed);
+  // Experienced leaders (first-run answer) get only the mandatory topics on their route; the rest become optional extras.
+  const experienced = profile.interests.includes("experience:experienced");
+  const unfinished = catalog.main.filter((s) => !s.completed);
+  const open = experienced ? unfinished.filter((s) => s.mandatory) : unfinished;
+  const extras = experienced ? unfinished.filter((s) => !s.mandatory).map((s) => s.slotKey) : [];
   const plan = planMissions(
     open.map((s) => ({ slotKey: s.slotKey, minutes: s.minutes, mandatory: s.mandatory, priority: s.priority, roleMatch: s.roleMatch, order: s.order })),
     profile.weeklyBudgetMin,
@@ -38,7 +42,7 @@ export async function replanPilot(db: PrismaClient, profileId: string, now = new
     db.scheduleEntry.createMany({
       data: [
         ...plan.entries.map((e) => ({ profileId, slotKey: e.slotKey, weekIndex: e.weekIndex + Math.max(0, offset), weekStart: e.weekStart, kind: "MAIN" as const })),
-        ...plan.overflow.map((slotKey) => ({ profileId, slotKey, weekIndex: -1, weekStart: currentWeek, kind: "SIDE" as const })),
+        ...[...plan.overflow, ...extras].map((slotKey) => ({ profileId, slotKey, weekIndex: -1, weekStart: currentWeek, kind: "SIDE" as const })),
       ],
       skipDuplicates: true,
     }),

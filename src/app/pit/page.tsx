@@ -5,6 +5,7 @@ import { CAR_PARTS, type CarPartKey } from "@/lib/progress";
 import { requirePage } from "@/server/auth/session";
 import { db } from "@/server/db";
 import { getGarage } from "@/server/pilot/garage";
+import { setExperienceAction } from "@/server/actions/pilot";
 
 export default async function GaragePage() {
   const user = await requirePage("progress:self");
@@ -30,7 +31,25 @@ export default async function GaragePage() {
     { href: "/pit/skopilot", label: t("garage.skopilot"), sub: t("garage.skopilotSub") },
   ];
 
+  const welcome = !g.profile.setupDone && (
+    <section className="card mb-5 border-volt/40" aria-labelledby="welcome-title">
+      <h2 id="welcome-title" className="h2">{t("welcome.title")}</h2>
+      <p className="mt-1 text-mute">{t("welcome.question")}</p>
+      <form action={setExperienceAction} className="mt-4 grid gap-3 sm:grid-cols-2">
+        <button name="experience" value="first" className="rounded-2xl border border-white/10 bg-pit-950/50 p-4 text-left transition hover:border-volt/60">
+          <span className="display block font-bold uppercase">🌱 {t("welcome.first")}</span>
+          <span className="mt-1 block text-xs text-mute">{t("welcome.firstSub")}</span>
+        </button>
+        <button name="experience" value="experienced" className="rounded-2xl border border-white/10 bg-pit-950/50 p-4 text-left transition hover:border-volt/60">
+          <span className="display block font-bold uppercase">🏎️ {t("welcome.experienced")}</span>
+          <span className="mt-1 block text-xs text-mute">{t("welcome.experiencedSub")}</span>
+        </button>
+      </form>
+    </section>
+  );
   return (
+    <>
+    {welcome}
     <div className="card overflow-hidden p-0">
       <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="min-w-0">
@@ -76,5 +95,6 @@ export default async function GaragePage() {
         </div>
       </dl>
     </div>
+    </>
   );
 }
