@@ -22,3 +22,23 @@ export async function completeMissionAction(missionId: string, raw: unknown): Pr
   revalidatePath("/pit", "layout");
   return result;
 }
+
+/** Experience levels from the first-run question. Stored as a tag in `interests`. */
+const EXPERIENCE = { first: { tag: "experience:first", budget: 120 }, experienced: { tag: "experience:experienced", budget: 60 } } as const;
+
+/**
+ * First-run personalisation: "first time leading a team, or experienced?".
+ * First-time leaders get the full route at 2 h a week. Experienced leaders get
+ * 1 h a week and only the mandatory topics on their route; the rest stays
+ * available as optional extras.
+ */
+export async function setExperienceAction(formData: FormData): Promise<void> {
+  const user = await requirePilot("pilot:self");
+  const level = formData.get("experience") === "experienced" ? "experienced" : "first";
+  const profile = await db.pilotProfile.findUniqueOrThrow({ where: { id: user.profileId } });
+  const interests = profile.interests.filter((i) => !i.startsWith("experience:")).concat(EXPERIENCE[level].tag);
+  await db.pilotProfile.update({ where: { id: user.profileId }, data: { setupDone: true, interests, weeklyBudgetMin: EXPERIENCE[level].budget } });
+  const { replanPilot } = await import("../scheduler/service");
+  await replanPilot(db, user.profileId);
+  revalidatePath("/pit", "layout");
+}
