@@ -22,7 +22,6 @@ export async function AppShell({
 }) {
   const t = await getTranslations();
   const user = await getSessionUser();
-  const target = user?.role === "HR" ? "pilot" : "hr";
   const canSwitch = user?.accountRole === "HR" && user.profileId;
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
@@ -38,11 +37,23 @@ export async function AppShell({
               <NotificationTray />
               <LanguageSwitcher />
               {canSwitch && (
-                <form action={switchViewAction.bind(null, target)}>
-                  <button className="rounded-lg border border-sky-400/40 px-2 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-400/10">
-                    {target === "pilot" ? t("common.toPilotView") : t("common.toHrView")}
-                  </button>
-                </form>
+                // Admins are also managers: one toggle switches between the HR and the manager (pilot) view.
+                <div role="group" aria-label={t("common.viewSwitch")} className="flex overflow-hidden rounded-lg border border-sky-400/40 text-xs font-semibold">
+                  {(["hr", "pilot"] as const).map((v) => {
+                    const active = (v === "hr") === (user?.role === "HR");
+                    return (
+                      <form key={v} action={switchViewAction.bind(null, v)}>
+                        <button
+                          disabled={active}
+                          aria-pressed={active}
+                          className={`whitespace-nowrap px-2.5 py-1.5 transition ${active ? "bg-sky-400 text-pit-950" : "text-sky-300 hover:bg-sky-400/10"}`}
+                        >
+                          {v === "hr" ? t("common.viewHr") : t("common.viewPilot")}
+                        </button>
+                      </form>
+                    );
+                  })}
+                </div>
               )}
               <form action={logoutAction}>
                 <button className="whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold text-mute hover:bg-white/10 hover:text-ink">

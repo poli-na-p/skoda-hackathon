@@ -13,8 +13,9 @@
     "signOut": "Sign out",
     "duck": "The rubber duck has approved this message. 🦆",
     "none": "Nothing here yet.",
-    "toPilotView": "Pilot view",
-    "toHrView": "HR admin view"
+    "viewSwitch": "View",
+    "viewHr": "HR admin",
+    "viewPilot": "Manager"
   },
   "nav": {
     "pitWall": "Pit wall",
@@ -350,7 +351,7 @@
     "bonus": "bonus",
     "optionalMission": "Optional mission",
     "installed": "installed",
-    "model": "Your model: {name} ({year})",
+    "model": "You're building: Škoda {name}",
     "partOf": "{part} · level {level}",
     "tuning": "Tuning",
     "tuningSub": "Paint, wheels & spoilers · soon",

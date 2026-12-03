@@ -13,8 +13,9 @@
     "signOut": "Odhlásit se",
     "duck": "Gumová kachnička tuto zprávu schválila. 🦆",
     "none": "Zatím tu nic není.",
-    "toPilotView": "Pohled pilota",
-    "toHrView": "Pohled HR admina"
+    "viewSwitch": "Zobrazení",
+    "viewHr": "HR admin",
+    "viewPilot": "Manažer"
   },
   "nav": {
     "pitWall": "Boxy",
@@ -350,7 +351,7 @@
     "bonus": "bonus",
     "optionalMission": "Volitelná mise",
     "installed": "namontováno",
-    "model": "Váš model: {name} ({year})",
+    "model": "Stavíte: Škoda {name}",
     "partOf": "{part} · úroveň {level}",
     "tuning": "Tuning",
     "tuningSub": "Lak, kola a spoilery · brzy",
