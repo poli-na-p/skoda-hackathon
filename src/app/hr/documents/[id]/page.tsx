@@ -34,9 +34,12 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
           </div>
           {version && <p className="mt-2 text-xs text-mute">{t("files_")}: {(version.files as string[]).join(", ")}</p>}
         </div>
-        <form action={publish}>
-          <button className="btn-primary" disabled={drafts === 0}>{t("publishAll")}{drafts ? ` (${drafts})` : ""}</button>
-        </form>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/hr/upload?group=${encodeURIComponent(doc.groupKey)}&lang=${doc.language}`} className="btn-ghost">⬆ {t("uploadVersion")}</Link>
+          <form action={publish}>
+            <button className="btn-primary" disabled={drafts === 0}>{t("publishAll")}{drafts ? ` (${drafts})` : ""}</button>
+          </form>
+        </div>
       </header>
 
       <h2 className="h2">{t("missionsTitle")}</h2>

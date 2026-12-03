@@ -115,8 +115,8 @@
     "rrule": "Opakuje se",
     "rruleCustom": "Vlastní RRULE",
     "leadDays": "Připomenout tolik dní předem",
-    "pairWith": "Jazyková verze dokumentu",
-    "pairNone": "Nový dokument (ne překlad)",
+    "pairWith": "Aktualizace nebo překlad existujícího tématu",
+    "pairNone": "Nové téma",
     "submitUpload": "Nahrát a vytvořit mise",
     "uploading": "Nahrávání…",
     "rrulePresets": {
@@ -211,7 +211,14 @@
     "colWhen": "Kdy",
     "colActor": "Kdo",
     "colAction": "Akce",
-    "colEntity": "Položka"
+    "colEntity": "Položka",
+    "uploadError": {
+      "noFiles": "Vyberte alespoň jeden soubor.",
+      "noTitle": "Zadejte název.",
+      "noTopic": "Vyberte téma.",
+      "tooBig": "Soubory jsou příliš velké (dohromady max. 20 MB).",
+      "failed": "Z těchto souborů se nepodařilo přečíst text. Zkuste PDF, DOCX nebo PPTX se skutečným textem."
+    }
   },
   "pit": {
     "greeting": "Vítejte zpět, {name}!",

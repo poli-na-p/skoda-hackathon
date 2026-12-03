@@ -69,6 +69,7 @@ You don't need to rebuild anything: each source only needs a small adapter that 
 | Your system | How it connects | Status |
 |---|---|---|
 | Files in a folder (`data/raw/`) | `make ingest` | Works now |
+| HR uploads a file in the app | **Upload document** on the HR page (`/hr/upload`), or **Upload a new version** on a document | Works now: missions are created as drafts, HR publishes them |
 | SharePoint / OneDrive / Confluence | A small job that downloads changed files, then calls `ingestDocument()` | Planned: one adapter per source |
 | HR system (Workday, SAP SuccessFactors…) | Sends a new manager's name, department and start date, so their plan is made automatically | Planned: fills `PilotProfile` |
 | Any system that can send HTTP | `POST /api/content` with a token (`CONTENT_API_TOKEN`) | Planned: the token setting is in `.env.example`, the endpoint is not built yet |

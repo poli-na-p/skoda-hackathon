@@ -14,9 +14,12 @@ export default async function Library() {
   const draftCount = new Map(drafts.map((d) => [d.documentId, d._count]));
   return (
     <div className="space-y-5">
-      <header>
-        <h1 className="h1">{t("libraryTitle")}</h1>
-        <p className="mt-1 max-w-3xl text-mute">{t("librarySubtitle")}</p>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="h1">{t("libraryTitle")}</h1>
+          <p className="mt-1 max-w-3xl text-mute">{t("librarySubtitle")}</p>
+        </div>
+        <Link href="/hr/upload" className="btn-primary">⬆ {t("uploadNew")}</Link>
       </header>
       {docs.length === 0 ? (
         <p className="card text-mute">{t("noDocuments")}</p>

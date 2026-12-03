@@ -5,10 +5,8 @@
     { "key": "VIDEO", "icon": "🎬", "missionTypes": [] },
     { "key": "AUDIO", "icon": "🎧", "missionTypes": [] },
     { "key": "QUIZ", "icon": "❓", "missionTypes": ["QUIZ"] },
-    { "key": "SCENARIO", "icon": "🧭", "missionTypes": ["SCENARIO"] },
     { "key": "MODULE", "icon": "🎓", "missionTypes": [] },
     { "key": "REFLECTION", "icon": "💭", "missionTypes": ["REFLECTION"] },
-    { "key": "ASSISTANT", "icon": "🤖", "missionTypes": [] },
     { "key": "CHECKLIST", "icon": "🤝", "missionTypes": ["CHECKLIST"] },
     { "key": "FIND", "icon": "🔎", "missionTypes": ["FIND"] }
   ]
