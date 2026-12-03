@@ -1,6 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
-import { levelForXp, modelForLevel, partForMission, PARTS_CURRENCY_PER_MISSION } from "@/lib/progress";
-import { getPilotCatalog } from "./catalog";
+import { buildStages, levelOf, modelForLevel, PARTS_CURRENCY_PER_MISSION, type CarPartKey } from "@/lib/progress";
+import { getGarage } from "./garage";
 
 export type CompletionInput = { answers: number[]; checklist: boolean[]; reflection?: string; durationSec: number; rating?: number };
 
@@ -12,7 +12,12 @@ export type CompletionResult = {
   total: number;
   level: number;
   leveledUp: boolean;
-  part: string | null;
+  /** The car part this mission works on (null for side quests). */
+  part: CarPartKey | null;
+  /** True when this mission finished its topic and installed the part. */
+  partInstalled: boolean;
+  stageDone: number;
+  stageTotal: number;
 };
 
 /**
@@ -22,23 +27,20 @@ export type CompletionResult = {
  */
 export async function completeMission(db: PrismaClient, profileId: string, missionId: string, input: CompletionInput, locale: string): Promise<CompletionResult> {
   const mission = await db.mission.findFirstOrThrow({ where: { id: missionId, status: "PUBLISHED" }, include: { questions: { orderBy: { order: "asc" } }, version: { select: { version: true } } } });
-  const profile = await db.pilotProfile.findUniqueOrThrow({ where: { id: profileId } });
+  const before = await getGarage(db, profileId, locale);
+  const profile = before.profile;
   const existing = await db.missionProgress.findUnique({ where: { profileId_slotKey: { profileId, slotKey: mission.slotKey } } });
-  const level = levelForXp(profile.xp);
-  if (existing) return { already: true, xpGained: 0, partsGained: 0, score: existing.score, total: mission.questions.length, level, leveledUp: false, part: null };
+  const empty = { partsGained: 0, part: null, partInstalled: false, stageDone: 0, stageTotal: 0 };
+  if (existing) return { ...empty, already: true, xpGained: 0, score: existing.score, total: mission.questions.length, level: before.level, leveledUp: false };
 
   const score = mission.questions.filter((q, i) => input.answers[i] === q.correctIndex).length;
-  const catalogBefore = await getPilotCatalog(db, profile, locale);
-  const isMain = catalogBefore.main.some((s) => s.slotKey === mission.slotKey);
-  const doneMainBefore = catalogBefore.main.filter((s) => s.completed).length;
-  const totalMain = catalogBefore.main.length;
-
-  const xpGained = mission.xp;
-  const newXp = profile.xp + xpGained;
-  const newLevel = levelForXp(newXp);
-  const models = await db.skodaModel.findMany();
-  const model = modelForLevel(models, newLevel);
-  const doneMainAfter = doneMainBefore + (isMain ? 1 : 0);
+  const after = buildStages(before.stages.flatMap((s) => s.slots.map((x) => (x.slotKey === mission.slotKey ? { ...x, completed: true } : x))));
+  const stage = after.find((s) => s.slots.some((x) => x.slotKey === mission.slotKey));
+  const level = levelOf(after);
+  const newXp = profile.xp + mission.xp;
+  const model = modelForLevel(before.models, level);
+  const mainDone = after.reduce((n, s) => n + s.done, 0);
+  const mainTotal = after.reduce((n, s) => n + s.total, 0);
 
   await db.$transaction([
     db.missionProgress.create({
@@ -57,18 +59,24 @@ export async function completeMission(db: PrismaClient, profileId: string, missi
     db.pilotProfile.update({ where: { id: profileId }, data: { xp: newXp, parts: { increment: PARTS_CURRENCY_PER_MISSION } } }),
     db.publicPilot.update({
       where: { id: profile.publicPilotId },
-      data: { xp: newXp, level: newLevel, progressPct: totalMain ? Math.round((doneMainAfter / totalMain) * 100) : 0, ...(model ? { modelKey: model.key, carClass: model.carClass } : {}) },
+      data: { xp: newXp, level, progressPct: mainTotal ? Math.round((mainDone / mainTotal) * 100) : 0, ...(model ? { modelKey: model.key, carClass: model.carClass } : {}) },
+    }),
+    db.notification.create({
+      data: { profileId, kind: stage?.complete ? "part_installed" : "mission_done", payload: { xp: mission.xp, part: stage?.part ?? null, title: mission.title } },
     }),
   ]);
 
   return {
     already: false,
-    xpGained,
+    xpGained: mission.xp,
     partsGained: PARTS_CURRENCY_PER_MISSION,
     score,
     total: mission.questions.length,
-    level: newLevel,
-    leveledUp: newLevel > level,
-    part: isMain ? partForMission(doneMainBefore, totalMain) : null,
+    level,
+    leveledUp: level > before.level,
+    part: stage?.part ?? (mission.isChangeQuest ? null : "SPOILER"),
+    partInstalled: !!stage?.complete,
+    stageDone: stage?.done ?? 0,
+    stageTotal: stage?.total ?? 0,
   };
 }

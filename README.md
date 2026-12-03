@@ -1,6 +1,6 @@
-# Pit Lane: gamified onboarding for new managers
+# Leader's Drive: gamified onboarding for new leaders
 
-Pit Lane turns scattered HR onboarding material into one journey. Every new manager is a **pilot**. Each completed mission adds a part to their own car, and side quests, lootboxes, ghost races and new Škoda models keep them coming back after onboarding ends. The whole app is in **English and Czech**.
+Leader's Drive turns scattered HR onboarding material into one journey. Every new manager is a **pilot**. Each completed mission adds a part to their own car, and side quests, lootboxes, ghost races and new Škoda models keep them coming back after onboarding ends. The whole app is in **English and Czech**.
 
 ## Team & members
 

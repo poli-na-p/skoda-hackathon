@@ -3,5 +3,5 @@ import { ComingSoon } from "@/components/ComingSoon";
 
 export default async function Page() {
   const t = await getTranslations("nav");
-  return <ComingSoon title={t("leaderboard")} icon="🏆" />;
+  return <ComingSoon title={t("skopilot")} icon="🤖" />;
 }

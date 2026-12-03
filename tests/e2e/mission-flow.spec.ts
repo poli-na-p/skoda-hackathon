@@ -25,6 +25,6 @@ test("pilot completes a mission and sees the celebration", async ({ page }, info
   await page.getByRole("button", { name: "Complete mission" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(page.getByRole("dialog")).toContainText(/XP/);
-  await page.getByRole("link", { name: "Back to the pit wall" }).click();
+  await page.getByRole("link", { name: "Back to the garage" }).click();
   await expect(page).toHaveURL(/\/pit$/);
 });

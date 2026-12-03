@@ -1,36 +1,78 @@
-/** Levels and car-building progress. Pure functions, shared by server and UI. */
-
-export const XP_PER_LEVEL = 150;
-export const PARTS_CURRENCY_PER_MISSION = 10;
-
-export const CAR_PARTS = ["CHASSIS", "ENGINE", "SUSPENSION", "BODY", "INTERIOR", "ELECTRONICS", "FINISH"] as const;
-export type CarPartKey = (typeof CAR_PARTS)[number];
-
-export function levelForXp(xp: number): number {
-  return Math.floor(Math.max(0, xp) / XP_PER_LEVEL) + 1;
-}
-
-export function xpIntoLevel(xp: number): { current: number; needed: number } {
-  return { current: Math.max(0, xp) % XP_PER_LEVEL, needed: XP_PER_LEVEL };
-}
-
 /**
- * Each completed main mission adds a component to the car. The main missions
- * are split evenly over the 7 parts, so the car is complete when all main
- * missions are done.
+ * Leader's Drive progress model. Pure functions, shared by server and UI.
+ *
+ * Each topic (document group) in the pilot's route is a level. Finishing all
+ * main missions of a topic installs one car part. Ten parts make the car.
+ * XP from missions is the "fuel" that fills the current level.
  */
-export function carProgress(done: number, total: number) {
-  const ratio = total > 0 ? Math.min(1, done / total) : 0;
-  const scaled = ratio * CAR_PARTS.length;
-  const fill = CAR_PARTS.map((_, i) => Math.max(0, Math.min(1, scaled - i)));
-  const current = Math.min(CAR_PARTS.length - 1, Math.floor(scaled));
-  return { pct: Math.round(ratio * 100), fill, current, complete: total > 0 && done >= total };
+
+export const CAR_PARTS = ["CHASSIS", "WHEELS", "HEADLIGHTS", "STEERING", "ENGINE", "SEATS", "BODY", "BRAKES", "ELECTRONICS", "PAINT"] as const;
+export type CarPartKey = (typeof CAR_PARTS)[number] | "SPOILER";
+export const PARTS_CURRENCY_PER_MISSION = 10;
+export const KM_PER_XP = 2;
+
+export type StageSlot = { slotKey: string; groupKey: string; topicTitle: string; xp: number; completed: boolean };
+
+export type Stage = {
+  index: number;
+  groupKey: string;
+  title: string;
+  part: CarPartKey;
+  slots: StageSlot[];
+  done: number;
+  total: number;
+  xpDone: number;
+  xpTotal: number;
+  complete: boolean;
+};
+
+/** Groups ordered slots into stages (one per topic) and assigns car parts. */
+export function buildStages(slots: StageSlot[]): Stage[] {
+  const order: string[] = [];
+  const byGroup = new Map<string, StageSlot[]>();
+  for (const s of slots) {
+    if (!byGroup.has(s.groupKey)) {
+      order.push(s.groupKey);
+      byGroup.set(s.groupKey, []);
+    }
+    byGroup.get(s.groupKey)!.push(s);
+  }
+  return order.map((g, i) => {
+    const list = byGroup.get(g)!;
+    const done = list.filter((s) => s.completed).length;
+    return {
+      index: i,
+      groupKey: g,
+      title: list[0].topicTitle,
+      part: CAR_PARTS[Math.min(i, CAR_PARTS.length - 1)],
+      slots: list,
+      done,
+      total: list.length,
+      xpDone: list.filter((s) => s.completed).reduce((n, s) => n + s.xp, 0),
+      xpTotal: list.reduce((n, s) => n + s.xp, 0),
+      complete: done === list.length,
+    };
+  });
 }
 
-/** The car part that the n-th completed main mission (0-based) works on. */
-export function partForMission(index: number, total: number): CarPartKey {
-  if (total <= 0) return "CHASSIS";
-  return CAR_PARTS[Math.min(CAR_PARTS.length - 1, Math.floor((index * CAR_PARTS.length) / total))];
+/** A part is installed when every stage mapped to it is complete. */
+export function installedParts(stages: Stage[]): Set<CarPartKey> {
+  const out = new Set<CarPartKey>();
+  for (const p of CAR_PARTS) {
+    const mine = stages.filter((s) => s.part === p);
+    if (mine.length && mine.every((s) => s.complete)) out.add(p);
+  }
+  return out;
+}
+
+/** Current level: the first unfinished stage (1-based). */
+export function currentStage(stages: Stage[]): Stage | null {
+  return stages.find((s) => !s.complete) ?? null;
+}
+
+export function levelOf(stages: Stage[]): number {
+  const cur = currentStage(stages);
+  return cur ? cur.index + 1 : stages.length + 1;
 }
 
 /** Highest model whose minimum level the pilot has reached. */

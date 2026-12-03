@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
 import { HR, login, PILOT } from "./helpers";
 
-test("pilot sees the pit wall with level, car and this week's missions", async ({ page }) => {
+test("pilot sees the garage with the car, Continue button and stats", async ({ page }) => {
   await login(page, PILOT);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Welcome back");
-  await expect(page.getByText(/Level \d+/).first()).toBeVisible();
-  await expect(page.getByText("This week's missions")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Continue/ })).toBeVisible();
+  await expect(page.getByText("Route map").first()).toBeVisible();
+  await expect(page.getByText(/active days/)).toBeVisible();
 });
 
 test("every nav link opens a page (no 404)", async ({ page }) => {
   await login(page, PILOT);
-  for (const path of ["/pit/missions", "/pit/side-quests", "/pit/garage", "/pit/races", "/pit/leaderboard", "/pit/reminders", "/pit/profile"]) {
+  for (const path of ["/pit/missions", "/pit/profile", "/pit/garage", "/pit/stk", "/pit/skopilot"]) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
   }
