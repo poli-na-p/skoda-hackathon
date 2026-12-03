@@ -10,7 +10,7 @@ Leader's Drive turns scattered HR onboarding material into one journey. Every ne
 ## Prerequisites
 
 - Docker with Docker Compose v2. Node 22, PostgreSQL 16 and Playwright all run in containers, so nothing else needs installing.
-- `make`
+- `make` on macOS and Linux (macOS: `xcode-select --install`). On Windows, see [Windows](#windows) below.
 - No API key is needed. Missions are generated offline from the documents.
 
 ## Setup
@@ -28,6 +28,25 @@ make run               # starts the app and the background worker
 A plain-language architecture overview, including how to connect company systems, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Put the Slack files, including the videos, into `data/raw/` unchanged before running `make ingest`.
+
+### Windows
+
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/). Then either:
+
+- **WSL2 (recommended):** open an Ubuntu terminal, `sudo apt install make`, clone the repository there and use the commands above.
+- **PowerShell without `make`:** run the same steps the Makefile runs, from the repository root:
+
+```powershell
+copy .env.example .env
+docker compose build app dev
+docker compose up -d db
+docker compose run --rm -T dev sh -c "npm ci --no-audit --no-fund && npx prisma generate && npx prisma migrate deploy && npm run db:seed"
+docker compose run --rm -T dev npm run ingest
+docker compose run --rm -T dev npm run demo   # optional
+docker compose up --build app worker
+```
+
+Stop with `docker compose down`.
 
 ## Run pipeline
 
