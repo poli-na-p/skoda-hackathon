@@ -449,5 +449,18 @@
     "textRemoved": "Removed",
     "current": "current version",
     "privacy": "HR sees content and totals only, never individual progress."
+  },
+  "skopilot": {
+    "intro": "Ask a work question. Škopilot finds the matching passage in Škoda's onboarding documents and shows it with its source. No AI guessing: every answer is a quote.",
+    "placeholder": "e.g. When do I plan my team's vacation?",
+    "ask": "Ask",
+    "answers": "From the documents",
+    "source": "Source",
+    "context": "Show the whole passage",
+    "noAnswer": "No matching passage in the documents. Try other words, or ask your HR Business Partner.",
+    "disclaimer": "Quotes come from the documents loaded by HR. Check the source if in doubt.",
+    "example1": "When do I plan vacation?",
+    "example2": "How do I handle a conflict in my team?",
+    "example3": "How do I hire a new team member?"
   }
 }

@@ -95,7 +95,8 @@ The e2e mission test completes one real mission for the `pilot` account.
 ## What works
 
 **Pilot**
-- **Garage (`/pit`):** the car with installed, next and missing parts, a Continue button, and a menu with Route map, Tuning (coming soon) and Škopilot (coming soon). Stats: level, km driven, parts and active days.
+- **Garage (`/pit`):** the car with installed, next and missing parts, a Continue button, and a menu with Route map, Tuning (coming soon) and Škopilot. Stats: level, km driven, parts and active days.
+- **Škopilot (`/pit/skopilot`):** ask a work question and get the best-matching quotes from the loaded documents, each with its source file and slide/page. Keyword search (BM25, accents ignored) in `src/server/skopilot/search.ts`; no AI or API key, so it never invents an answer.
 - **Route map (`/pit/missions`):** a road with one stop per topic and your car at the current stop, the mission formats (live or coming soon, from `config/mission-formats.json`), and every stop's missions.
 - **Mission page:** the topic's video (if there is one), reading content, quiz with answer checking, explanation and source quote, real-life activity checklist or reflection, and a "part installed" celebration.
 - **Profile (`/pit/profile`):** read-only.
