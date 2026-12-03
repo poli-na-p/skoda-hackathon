@@ -1,4 +1,4 @@
-# Pit Lane: database, web app, background worker and a dev shell.
+# Leader's Drive: database, web app, background worker and a dev shell.
 # Usage is wrapped by the Makefile (make setup / ingest / run / test).
 
 x-app-env: &app-env
@@ -26,7 +26,7 @@ services:
     build:
       context: .
       target: app
-    image: pit-lane:local
+    image: leaders-drive:local
     env_file: .env
     environment: *app-env
     ports:
@@ -43,7 +43,7 @@ services:
     command: sh -c "npx prisma migrate deploy && npm start"
 
   worker:
-    image: pit-lane:local
+    image: leaders-drive:local
     env_file: .env
     environment: *app-env
     volumes:
@@ -58,7 +58,7 @@ services:
     build:
       context: .
       target: base
-    image: pit-lane-dev:local
+    image: leaders-drive-dev:local
     profiles: ["tools"]
     working_dir: /app
     env_file: .env
