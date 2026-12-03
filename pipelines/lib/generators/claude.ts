@@ -24,7 +24,8 @@ export function buildPrompt(input: GenerationInput): string {
 
 function hasKey(): boolean {
   const k = process.env.LLM_API_KEY;
-  return !!k && k !== "changeme";
+  // With LLM_BASE_URL the key belongs to the OpenAI-compatible provider, not Anthropic.
+  return !!k && k !== "changeme" && !process.env.LLM_BASE_URL;
 }
 
 /** Claude-based generator with structured output validated by Zod. */
