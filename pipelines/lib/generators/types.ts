@@ -14,7 +14,7 @@ export type GenerationInput = {
 
 /** A mission generator. The model or method can be swapped behind this interface. */
 export interface MissionGenerator {
-  id: "cache" | "claude" | "offline";
+  id: "cache" | "llm" | "claude" | "offline";
   /** Returns drafts, or null if this generator cannot handle the input. */
   generate(input: GenerationInput): Promise<MissionDraft[] | null>;
 }
