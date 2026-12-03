@@ -1,5 +1,5 @@
 {
-  "_note": "App settings. Onboarding duration is per journey, with optional per-role overrides (days).",
+  "_note": "App settings. buildModel is the key (from skoda-models.json) of the car every pilot builds. Onboarding duration is per journey, with optional per-role overrides (days).",
   "journeys": [
     {
       "key": "new-leader",
@@ -10,6 +10,7 @@
       "isDefault": true
     }
   ],
+  "buildModel": "octavia",
   "weeklyBudgetOptions": [60, 120, 240],
   "defaultWeeklyBudgetMin": 120,
   "departments": ["production", "technical-development", "procurement", "finance", "it", "sales", "hr", "logistics", "quality"],

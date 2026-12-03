@@ -53,7 +53,7 @@ make run
 - URL: http://localhost:3000
 - One login page for everyone. The account's role decides what you can do. Test logins (synthetic accounts created by `make setup` from `.env`):
   - Pilot: `pilot` / `changeme` (`APP_PILOT_USER` / `APP_PILOT_PASSWORD`). This is the example person "Jana Nováková" (`APP_PILOT_NAME`).
-  - HR admin: `admin` / `changeme` (`APP_ADMIN_USER` / `APP_ADMIN_PASSWORD`). An admin starts in the HR view and can switch to the **Pilot view** in the header. The admin has only pilot rights while in that view.
+  - HR admin: `admin` / `changeme` (`APP_ADMIN_USER` / `APP_ADMIN_PASSWORD`). An admin starts in the HR view and can switch to the manager view with the **HR admin | Manager** toggle in the header. The admin has only pilot rights while in that view.
 
 `make dev` starts a development server with hot reload on http://localhost:3001. `make stop` stops everything.
 

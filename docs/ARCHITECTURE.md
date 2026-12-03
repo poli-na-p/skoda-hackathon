@@ -24,7 +24,7 @@ HR already has the onboarding documents: decks, Word files, PDFs. Leader's Drive
 
 Everyone uses the same login page. The account's role decides what you see:
 - **Pilot**: a normal user who plays the game.
-- **HR admin**: manages the content. An admin can also click **Pilot view** to play as a normal user.
+- **HR admin**: manages the content. An admin is also a manager: the **HR admin | Manager** toggle in the header switches to the manager (pilot) view.
 
 The two views never mix. In the pilot view an admin has only pilot rights. In the HR view nobody can see one person's progress.
 

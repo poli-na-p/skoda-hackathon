@@ -19,7 +19,7 @@ Submission deadline: last commit before **Fri 4 Dec 2026, 10:30**.
 
 ## Logins (one login page for everyone)
 - `pilot` / `changeme` is the example person **Jana Nováková**, set by `APP_PILOT_NAME`. She has demo progress from `make demo` (`DEMO_STAGES=2`).
-- `admin` / `changeme` is an HR admin (`APP_ADMIN_NAME`, default "Petr Svoboda"). The admin starts in the HR view. The **Pilot view** button in the header switches to their own pilot view, which has pilot rights only.
+- `admin` / `changeme` is an HR admin (`APP_ADMIN_NAME`, default "Petr Svoboda"). The admin starts in the HR view. The **HR admin | Manager** toggle in the header switches to their own manager (pilot) view, which has pilot rights only.
 - How it works: `effectiveRole(accountRole, mode)` in `src/server/policy.ts`, the `pl_mode` cookie (`MODE_COOKIE`), `switchViewAction` in `src/server/actions/auth.ts`, and the session's `role` (effective) and `accountRole`. Middleware and `requirePage`/`requireAction` both check the effective role.
 
 ## Screens

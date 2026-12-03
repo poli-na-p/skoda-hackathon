@@ -1,6 +1,7 @@
 import type { PrismaClient } from "@prisma/client";
 import { buildStages, currentStage, installedParts, KM_PER_XP, levelOf, modelForLevel } from "@/lib/progress";
 import { getPilotCatalog, type SlotView } from "./catalog";
+import appConfig from "@config/app.json";
 
 /**
  * Everything the garage, route map and profile need for one pilot.
@@ -47,7 +48,8 @@ export async function getGarage(db: PrismaClient, profileId: string, locale: str
     activeDays,
     missionsDone: progress.length,
     todayXp: progress.filter((p) => p.completedAt.toISOString().slice(0, 10) === todayKey).length,
-    model: modelForLevel(models, level) ?? models[0] ?? null,
+    // The car every pilot builds part by part (config/app.json buildModel).
+    model: models.find((m) => m.key === appConfig.buildModel) ?? modelForLevel(models, level) ?? models[0] ?? null,
     models,
     bySlot,
     week,
