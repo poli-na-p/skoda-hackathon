@@ -1,8 +1,8 @@
 {
-  "_comment": "Mission formats shown on the route map. A format is live when at least one published mission uses one of its missionTypes; 'always' formats are part of every mission. Others show as coming soon.",
+  "_comment": "Mission formats shown on the route map. A format is live when at least one published mission uses one of its missionTypes; 'always' formats are part of every mission; 'videos' formats are live when a topic has a video in data/raw (see `videos` in document-groups.json). Others show as coming soon.",
   "formats": [
     { "key": "TEXT", "icon": "📄", "always": true },
-    { "key": "VIDEO", "icon": "🎬", "missionTypes": [] },
+    { "key": "VIDEO", "icon": "🎬", "missionTypes": [], "videos": true },
     { "key": "AUDIO", "icon": "🎧", "missionTypes": [] },
     { "key": "QUIZ", "icon": "❓", "missionTypes": ["QUIZ"] },
     { "key": "MODULE", "icon": "🎓", "missionTypes": [] },
