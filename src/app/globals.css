@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-brand: #0e3a2f;
+  --color-pit-950: #04140f;
+  --color-pit-900: #071f18;
+  --color-pit-850: #0a2a21;
+  --color-pit-800: #0e3a2f;
+  --color-pit-700: #15523f;
+  --color-pit-600: #1f6b53;
+  --color-volt: #78faae;
+  --color-volt-dim: #4fcf86;
+  --color-flag: #ffd166;
+  --color-ink: #e9f5ef;
+  --color-mute: #9fbfb1;
+  --color-common: #b8c4be;
+  --color-rare: #5ab0ff;
+  --color-epic: #c07bff;
+  --color-legendary: #ffb547;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-pit-950);
+  color: var(--color-ink);
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 600px at 100% -10%, rgba(120, 250, 174, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(14, 58, 47, 0.7), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+@utility card {
+  @apply min-w-0 rounded-2xl border border-white/10 bg-pit-900/80 p-4 sm:p-5 shadow-lg shadow-black/20 backdrop-blur;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-volt disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-volt text-pit-950 hover:bg-volt-dim;
+}
+
+@utility btn-ghost {
+  @apply btn border border-white/15 bg-white/5 text-ink hover:bg-white/10;
+}
+
+@utility btn-danger {
+  @apply btn border border-red-400/40 bg-red-500/10 text-red-200 hover:bg-red-500/20;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-white/15 bg-pit-950/70 px-3 py-2.5 text-ink placeholder:text-mute/60 focus:border-volt focus:outline-none;
+}
+
+@utility label {
+  @apply mb-1 block text-sm font-medium text-mute;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-xs font-medium text-mute;
+}
+
+@utility h1 {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl;
+}
+
+@utility h2 {
+  @apply text-lg font-semibold;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(-20vh) rotate(0); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0.6; }
+}
+.animate-pop { animation: pop 0.5s ease-out both; }
+.animate-shake { animation: shake 0.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop, .animate-shake { animation: none; }
+}

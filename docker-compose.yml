@@ -1,0 +1,92 @@
+# Pit Lane: database, web app, background worker and a dev shell.
+# Usage is wrapped by the Makefile (make setup / ingest / run / test).
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql://pitlane:pitlane@db:5432/pitlane?schema=public
+  NODE_ENV: ${NODE_ENV:-production}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pitlane
+      POSTGRES_PASSWORD: pitlane
+      POSTGRES_DB: pitlane
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pitlane"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      target: app
+    image: pit-lane:local
+    env_file: .env
+    environment: *app-env
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    # Alias for the e2e container. Browsers force HTTPS on the bare name "app" (.app is a real TLD).
+    networks:
+      default:
+        aliases: [pitlane]
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "npx prisma migrate deploy && npm start"
+
+  worker:
+    image: pit-lane:local
+    env_file: .env
+    environment: *app-env
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+    command: npm run worker
+
+  # Dev shell with the repo mounted, for running npm and tests.
+  dev:
+    build:
+      context: .
+      target: base
+    image: pit-lane-dev:local
+    profiles: ["tools"]
+    working_dir: /app
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://pitlane:pitlane@db:5432/pitlane?schema=public
+      HOME: /tmp
+      npm_config_cache: /tmp/.npm
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/app
+    ports:
+      - "${DEV_PORT:-3001}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Playwright browsers for e2e tests (make e2e).
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    profiles: ["tools"]
+    working_dir: /app
+    env_file: .env
+    environment:
+      HOME: /tmp
+      E2E_BASE_URL: ${E2E_BASE_URL:-http://pitlane:3000}
+    volumes:
+      - .:/app
+    command: npx playwright test
+
+volumes:
+  pgdata:

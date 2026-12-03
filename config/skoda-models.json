@@ -1,0 +1,18 @@
+{
+  "_note": "Škoda model progression. Edit freely: minLevel must be unique and ascending. Art is placeholder SVG; official brand assets need approval from brand/marketing.",
+  "models": [
+    { "key": "popular", "name": "Popular", "year": "1934", "minLevel": 1, "carClass": 1, "asset": "classic-small", "blurbEn": "Where it all starts: a small, honest car for a fresh start.", "blurbCs": "Tady to všechno začíná: malé, poctivé auto pro nový začátek." },
+    { "key": "octavia-1959", "name": "Octavia", "year": "1959", "minLevel": 3, "carClass": 1, "asset": "classic-sedan", "blurbEn": "The first Octavia. Reliable and ready for the road.", "blurbCs": "První Octavia. Spolehlivá a připravená na cestu." },
+    { "key": "1000mb", "name": "1000 MB", "year": "1964", "minLevel": 5, "carClass": 2, "asset": "classic-sedan", "blurbEn": "Rear engine, big ambitions.", "blurbCs": "Motor vzadu, velké ambice." },
+    { "key": "110r", "name": "110 R", "year": "1970", "minLevel": 7, "carClass": 2, "asset": "coupe", "blurbEn": "A coupé with rally spirit.", "blurbCs": "Kupé s rallyeovým duchem." },
+    { "key": "favorit", "name": "Favorit", "year": "1987", "minLevel": 9, "carClass": 3, "asset": "hatch", "blurbEn": "A modern hatchback for a new era.", "blurbCs": "Moderní hatchback pro novou éru." },
+    { "key": "felicia", "name": "Felicia", "year": "1994", "minLevel": 11, "carClass": 3, "asset": "hatch", "blurbEn": "Friendly, practical, everyone's favourite.", "blurbCs": "Přátelská, praktická, oblíbená všemi." },
+    { "key": "fabia", "name": "Fabia", "year": "1999", "minLevel": 13, "carClass": 4, "asset": "hatch", "blurbEn": "Compact and quick on its feet.", "blurbCs": "Kompaktní a hbitá." },
+    { "key": "octavia", "name": "Octavia", "year": "1996", "minLevel": 15, "carClass": 4, "asset": "liftback", "blurbEn": "The all-rounder that does everything well.", "blurbCs": "Všestranný vůz, který zvládne všechno." },
+    { "key": "superb", "name": "Superb", "year": "2001", "minLevel": 17, "carClass": 5, "asset": "liftback", "blurbEn": "Space, comfort and quiet confidence.", "blurbCs": "Prostor, komfort a klidná sebejistota." },
+    { "key": "kodiaq", "name": "Kodiaq", "year": "2016", "minLevel": 19, "carClass": 5, "asset": "suv", "blurbEn": "Strong enough to carry the whole team.", "blurbCs": "Dost silný, aby uvezl celý tým." },
+    { "key": "enyaq", "name": "Enyaq", "year": "2020", "minLevel": 21, "carClass": 6, "asset": "suv", "blurbEn": "Electric, calm and future-ready.", "blurbCs": "Elektrický, klidný a připravený na budoucnost." },
+    { "key": "elroq", "name": "Elroq", "year": "2024", "minLevel": 23, "carClass": 6, "asset": "suv", "blurbEn": "Compact electric with a bold face.", "blurbCs": "Kompaktní elektromobil s odvážnou tváří." },
+    { "key": "vision", "name": "Vision concept", "year": "20XX", "minLevel": 25, "carClass": 7, "asset": "concept", "blurbEn": "The top of the pit lane. You've built something special.", "blurbCs": "Vrchol pit lane. Postavili jste něco výjimečného." }
+  ]
+}
