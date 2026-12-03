@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { loginAction } from "@/server/actions/auth";
 
@@ -26,43 +26,18 @@ function engineSound() {
   }
 }
 
-export function LoginForm({ pilotUser, hrUser }: { pilotUser: string; hrUser: string }) {
+export function LoginForm({ defaultUser }: { defaultUser: string }) {
   const t = useTranslations();
   const [state, action, pending] = useActionState(loginAction, undefined);
-  const [role, setRole] = useState<"pilot" | "hr">("pilot");
-  const [username, setUsername] = useState(pilotUser);
-  const pick = (r: "pilot" | "hr") => {
-    setRole(r);
-    setUsername(r === "pilot" ? pilotUser : hrUser);
-  };
-  const card = (r: "pilot" | "hr", icon: string, title: string, text: string, color: string) => (
-    <button
-      type="button"
-      onClick={() => pick(r)}
-      aria-pressed={role === r}
-      className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${role === r ? `${color} bg-white/5` : "border-white/10 bg-pit-900/60 hover:border-white/30"}`}
-    >
-      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg ${r === "pilot" ? "bg-volt text-pit-950" : "bg-sky-400 text-pit-950"}`} aria-hidden>{icon}</span>
-      <span>
-        <span className="display block text-sm font-bold uppercase">{title}</span>
-        <span className="mt-1 block text-xs text-mute">{text}</span>
-      </span>
-    </button>
-  );
   return (
     <form action={action} onSubmit={engineSound} className="flex flex-col items-center gap-6">
-      <p className="text-[11px] uppercase tracking-[0.3em] text-mute">{t("entry.chooseRole")}</p>
-      <div className="grid w-full gap-3 sm:grid-cols-2">
-        {card("pilot", "◎", t("entry.pilot"), t("entry.pilotText"), "border-volt")}
-        {card("hr", "🔧", t("entry.hr"), t("entry.hrText"), "border-sky-400")}
-      </div>
-      <fieldset className="grid w-full gap-3 sm:grid-cols-2">
+      <fieldset className="grid w-full max-w-md gap-3">
         <legend className="sr-only">{t("entry.credentials")}</legend>
-        <div>
+        <div className="text-left">
           <label className="label" htmlFor="username">{t("login.username")}</label>
-          <input id="username" name="username" className="input" autoComplete="username" required value={username} onChange={(e) => setUsername(e.target.value)} />
+          <input id="username" name="username" className="input" autoComplete="username" required defaultValue={defaultUser} />
         </div>
-        <div>
+        <div className="text-left">
           <label className="label" htmlFor="password">{t("login.password")}</label>
           <input id="password" name="password" type="password" className="input" autoComplete="current-password" required />
         </div>

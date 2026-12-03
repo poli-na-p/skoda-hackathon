@@ -12,7 +12,9 @@
     "language": "Language",
     "signOut": "Sign out",
     "duck": "The rubber duck has approved this message. 🦆",
-    "none": "Nothing here yet."
+    "none": "Nothing here yet.",
+    "toPilotView": "Pilot view",
+    "toHrView": "HR admin view"
   },
   "nav": {
     "pitWall": "Pit wall",
@@ -36,11 +38,10 @@
     "missionsParts": "Missions & parts",
     "analytics": "Analytics",
     "skopilot": "Škopilot",
-    "stk": "STK – technical inspection",
-    "customize": "Garage: paint & wheels"
+    "tuning": "Tuning: paint & wheels"
   },
   "login": {
-    "title": "Sign in to Pit Lane",
+    "title": "Sign in to Leader's Drive",
     "subtitle": "Gamified onboarding for new managers",
     "username": "Username",
     "password": "Password",
@@ -249,7 +250,7 @@
   },
   "missions": {
     "title": "Route map",
-    "subtitle": "Each stage is one topic. Finish all its missions to install the part.",
+    "subtitle": "Drive from stop to stop. Each stop is one topic from Škoda's onboarding documents; finish its missions to install a car part.",
     "week": "Week {n}",
     "weekOf": "from {date}",
     "current": "This week",
@@ -284,30 +285,44 @@
     "type": {
       "QUIZ": "Quiz",
       "SCENARIO": "Scenario",
-      "CHECKLIST": "Checklist",
-      "FIND": "Find it",
+      "CHECKLIST": "Real-life activity",
+      "FIND": "Discovery task",
       "REFLECTION": "Reflection"
     },
     "celebrateProgress": "{part}: {done} of {total} missions",
     "stage": "Level {level}",
-    "sideQuests": "Optional & pit stop missions"
+    "sideQuests": "Optional & pit stop missions",
+    "youAreHere": "You are here",
+    "finish": "Finish",
+    "start": "Start",
+    "formats": "Mission formats",
+    "formatsSub": "How a stop can teach you something. Formats marked “soon” are on the roadmap.",
+    "soon": "soon",
+    "count": "{count, plural, one {# mission} other {# missions}}",
+    "format": {
+      "TEXT": "Text / article",
+      "VIDEO": "Video",
+      "AUDIO": "Podcast / audio",
+      "QUIZ": "Quiz",
+      "SCENARIO": "Interactive scenario",
+      "MODULE": "Learning module",
+      "REFLECTION": "Reflect",
+      "ASSISTANT": "AI / digital assistant",
+      "CHECKLIST": "Real-life activity",
+      "FIND": "Discovery task"
+    }
   },
   "soon": {
     "title": "Coming soon",
-    "text": "This part of Pit Lane is on the roadmap. Keep building your car in the meantime!"
+    "text": "This part of Leader's Drive is on the roadmap. Keep building your car in the meantime!"
   },
   "entry": {
     "kicker": "Škoda · new leader onboarding",
     "subtitle": "Build your car during your first months as a leader",
-    "chooseRole": "Choose your role",
-    "pilot": "Pilot",
-    "pilotText": "I'm a new leader. I complete missions, collect XP and build my car.",
-    "hr": "HR pit crew",
-    "hrText": "I'm from HR. I upload documents, they become missions, and I support the pilots.",
     "start": "Start",
     "engine": "Engine",
     "credentials": "Sign-in details",
-    "hint": "Demo accounts: pilot / changeme and admin / changeme."
+    "hint": "One login for everyone. Demo: pilot / changeme (Jana, pilot) or admin / changeme (HR admin, can also play)."
   },
   "garage": {
     "pilot": "Pilot",
@@ -317,17 +332,10 @@
     "continueSub": "Level {level} · “{topic}” · mission {n} of {total}",
     "allDone": "Car complete!",
     "allDoneSub": "Every part is installed. Side quests keep coming.",
-    "customize": "Garage",
-    "customizeSub": "Paint & wheels",
     "route": "Route map",
     "routeSub": "{done} of {total} stages",
-    "stk": "STK",
-    "stkSub": "Level boss",
     "skopilot": "Škopilot",
     "skopilotSub": "Ask the mechanic",
-    "changeRole": "Change role",
-    "fuel": "Fuel to level {level}",
-    "fuelValue": "{current} / {total} XP",
     "km": "Driven",
     "kmUnit": "km",
     "parts": "Parts",
@@ -338,7 +346,11 @@
     "optionalMission": "Optional mission",
     "installed": "installed",
     "model": "Your model: {name} ({year})",
-    "partOf": "{part} · level {level}"
+    "partOf": "{part} · level {level}",
+    "tuning": "Tuning",
+    "tuningSub": "Paint, wheels & spoilers · soon",
+    "level": "Level",
+    "levelOf": "of {total}"
   },
   "profile": {
     "title": "Pilot profile",

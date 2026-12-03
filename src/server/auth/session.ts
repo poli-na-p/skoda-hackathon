@@ -1,16 +1,19 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "../db";
-import { assertCan, type Action, type Role } from "../policy";
+import { assertCan, effectiveRole, type Action, type Role } from "../policy";
 import { createToken, verifyToken } from "./token";
 
-import { SESSION_COOKIE } from "./constants";
+import { MODE_COOKIE, SESSION_COOKIE } from "./constants";
 export { SESSION_COOKIE };
 
 export type SessionUser = {
   id: string;
   username: string;
+  /** Role used for permissions in the current view. */
   role: Role;
+  /** Role of the account itself. HR accounts can also use the pilot view. */
+  accountRole: Role;
   locale: string | null;
   profileId: string | null;
 };
@@ -24,7 +27,8 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     select: { id: true, username: true, role: true, locale: true, profile: { select: { id: true } } },
   });
   if (!user || user.role !== payload.role) return null;
-  return { id: user.id, username: user.username, role: user.role, locale: user.locale, profileId: user.profile?.id ?? null };
+  const role = user.profile ? effectiveRole(user.role, store.get(MODE_COOKIE)?.value) : user.role;
+  return { id: user.id, username: user.username, role, accountRole: user.role, locale: user.locale, profileId: user.profile?.id ?? null };
 }
 
 export async function startSession(userId: string, role: Role): Promise<void> {
@@ -39,7 +43,9 @@ export async function startSession(userId: string, role: Role): Promise<void> {
 }
 
 export async function endSession(): Promise<void> {
-  (await cookies()).delete(SESSION_COOKIE);
+  const store = await cookies();
+  store.delete(SESSION_COOKIE);
+  store.delete(MODE_COOKIE);
 }
 
 /** For pages: redirect to login or to the user's home if not allowed. */

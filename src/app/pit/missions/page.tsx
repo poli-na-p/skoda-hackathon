@@ -3,20 +3,54 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { requirePage } from "@/server/auth/session";
 import { db } from "@/server/db";
 import { getGarage } from "@/server/pilot/garage";
+import { RouteMap, type MapStop } from "@/components/RouteMap";
+import formatConfig from "@config/mission-formats.json";
 
 export default async function RouteMapPage() {
   const user = await requirePage("progress:self");
   const t = await getTranslations();
   const g = await getGarage(db, user.profileId!, await getLocale());
+  const stops: MapStop[] = g.stages.map((s) => {
+    const open = s.slots.find((x) => !x.completed) ?? s.slots[0];
+    return {
+      key: s.groupKey,
+      label: s.title,
+      sub: `${t(`pit.parts.${s.part}`)} · ${s.done}/${s.total}`,
+      href: `#stage-${s.index + 1}`,
+      state: s.complete ? "done" : g.current?.groupKey === s.groupKey ? "current" : "todo",
+    };
+  });
+  // A format is live when a published mission of this pilot uses it.
+  const usedTypes = new Set([...g.bySlot.values(), ...g.side].map((v) => v.mission.type as string));
+  const formats = formatConfig.formats.map((f) => ({ ...f, live: Boolean(f.always) || (f.missionTypes ?? []).some((x) => usedTypes.has(x)) }));
   return (
     <div className="space-y-5">
       <header>
         <h1 className="h1">{t("missions.title")}</h1>
         <p className="mt-1 text-mute">{t("missions.subtitle")}</p>
       </header>
-      {g.stages.length === 0 && <p className="card text-mute">{t("missions.empty")}</p>}
+      {g.stages.length === 0 ? (
+        <p className="card text-mute">{t("missions.empty")}</p>
+      ) : (
+        <div className="card p-2 sm:p-4">
+          <RouteMap stops={stops} startLabel={t("missions.start")} finishLabel={t("missions.finish")} hereLabel={t("missions.youAreHere")} />
+        </div>
+      )}
+      <section className="card">
+        <h2 className="h2">{t("missions.formats")}</h2>
+        <p className="mb-3 mt-1 text-sm text-mute">{t("missions.formatsSub")}</p>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {formats.map((f) => (
+            <li key={f.key} className={`flex items-center gap-2 rounded-xl border p-2.5 text-sm ${f.live ? "border-volt/40 bg-volt/5" : "border-white/10 text-mute"}`}>
+              <span aria-hidden>{f.icon}</span>
+              <span className="min-w-0 flex-1">{t(`missions.format.${f.key}`)}</span>
+              {!f.live && <span className="chip text-[10px]">{t("missions.soon")}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
       {g.stages.map((s) => (
-        <section key={s.groupKey} className={`card ${g.current?.groupKey === s.groupKey ? "border-amber-400/50" : s.complete ? "border-volt/40" : ""}`}>
+        <section key={s.groupKey} id={`stage-${s.index + 1}`} className={`card scroll-mt-28 ${g.current?.groupKey === s.groupKey ? "border-amber-400/50" : s.complete ? "border-volt/40" : ""}`}>
           <h2 className="h2 mb-3 flex flex-wrap items-center gap-2">
             <span className="display text-xs uppercase text-mute">{t("missions.stage", { level: s.index + 1 })}</span>
             {s.title}

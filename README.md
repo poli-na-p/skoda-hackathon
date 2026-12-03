@@ -21,8 +21,11 @@ Run these from the repository root:
 cp .env.example .env   # dummy values work for local use
 make setup             # builds images, installs dependencies, creates the database, seeds test accounts
 make ingest            # turns data/raw/ into published missions and plans the pilot's schedule
+make demo              # optional: gives the demo pilot example progress (DEMO_STAGES topics)
 make run               # starts the app and the background worker
 ```
+
+A plain-language architecture overview, including how to connect company systems, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Put the Slack files into `data/raw/` unchanged before running `make ingest`.
 
@@ -48,9 +51,9 @@ make run
 ```
 
 - URL: http://localhost:3000
-- Test logins (synthetic accounts created by `make setup` from `.env`):
-  - Pilot (manager): `pilot` / `changeme` (`APP_PILOT_USER` / `APP_PILOT_PASSWORD`)
-  - HR (content admin): `admin` / `changeme` (`APP_ADMIN_USER` / `APP_ADMIN_PASSWORD`)
+- One login page for everyone. The account's role decides what you can do. Test logins (synthetic accounts created by `make setup` from `.env`):
+  - Pilot: `pilot` / `changeme` (`APP_PILOT_USER` / `APP_PILOT_PASSWORD`). This is the example person "Jana Nováková" (`APP_PILOT_NAME`).
+  - HR admin: `admin` / `changeme` (`APP_ADMIN_USER` / `APP_ADMIN_PASSWORD`). An admin starts in the HR view and can switch to the **Pilot view** in the header. The admin has only pilot rights while in that view.
 
 `make dev` starts a development server with hot reload on http://localhost:3001. `make stop` stops everything.
 
@@ -67,23 +70,17 @@ The e2e mission test completes one real mission for the `pilot` account.
 ## What works
 
 **Pilot**
-- **Pit wall (`/pit`):**
-  - A greeting, the current level and XP, and the current Škoda model.
-  - An SVG car with a progress bar through the 7 parts (chassis → engine → suspension → body → interior → electronics → finish), based on completed main missions.
-  - This week's missions and a "next up" message.
-- **Missions list (`/pit/missions`):** main missions grouped by week, marked done or open.
-- **Mission page:**
-  - The goal and the reading content.
-  - Quiz questions with answer checking, an explanation and the source quote.
-  - A checklist or a reflection box, depending on the mission.
-  - On completion: XP and parts currency are saved, the anonymous public profile is updated, and a "new car part unlocked!" message appears.
+- **Garage (`/pit`):** the car with installed, next and missing parts, a Continue button, and a menu with Route map, Tuning (coming soon) and Škopilot (coming soon). Stats: level, km driven, parts and active days.
+- **Route map (`/pit/missions`):** a road with one stop per topic and your car at the current stop, the mission formats (live or coming soon, from `config/mission-formats.json`), and every stop's missions.
+- **Mission page:** reading content, quiz with answer checking, explanation and source quote, real-life activity checklist or reflection, and a "part installed" celebration.
+- **Profile (`/pit/profile`):** read-only.
 
-**HR**
-- **Library (`/hr`):** a read-only table of documents.
-- **Document preview:** each mission with its questions, correct answers and source quotes, plus a "Publish all drafts" button.
+**HR admin**
+- **Library (`/hr`):** documents table. **Document preview:** missions, questions, correct answers and source quotes, with "Publish all drafts".
+- Routes, Missions & parts and Analytics are coming soon.
 
 **Everyone**
-- The UI is in English and Czech, with the language switch in the header. The choice is saved per user, and the default comes from the browser.
+- One login. The UI is in English and Czech, with notifications and the language switch in the header.
 
 ## Architecture
 
@@ -128,7 +125,7 @@ The car art is placeholder SVG made for this project. Model names are used for t
 This is an MVP. These features are designed (the data model is already in `prisma/schema.prisma`) but not built yet. They are the roadmap:
 
 - Lootboxes (pity timer, duplicate protection, crafting) and the customization item database
-- Garage (equip items, preview the car)
+- Tuning (equip items, preview the car)
 - Anonymous leaderboard ("pilots near your level")
 - Ghost races
 - Reminders for recurring tasks (RRULE, in-app and email). Recurring documents already create reminder records, but nothing sends them yet.
@@ -141,7 +138,8 @@ This is an MVP. These features are designed (the data model is already in `prism
 Other limitations:
 - Offline missions are plainer than LLM-written ones (fill-the-gap questions).
 - Image-only files (PNG summaries, `Company_Culture_EN_CZ.pdf`, the `Shrnutí` decks) and the `.xlsx` self-assessment are not read.
-- The pilot test account has no department or role set, so the role-specific document (`tariff-leadership`) is filtered out of its journey.
+- The pilot test account has no department or role set by default (`APP_PILOT_DEPARTMENT`, `APP_PILOT_ROLE`), so the role-specific document (`tariff-leadership`) is filtered out of its journey.
+- Topics that exist in only one language are shown in that language.
 
 ## Working with Git
 
