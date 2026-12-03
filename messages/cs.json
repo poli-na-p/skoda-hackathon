@@ -449,5 +449,18 @@
     "textRemoved": "Odstraněno",
     "current": "aktuální verze",
     "privacy": "HR vidí jen obsah a souhrnná čísla, nikdy individuální postup."
+  },
+  "skopilot": {
+    "intro": "Zeptejte se na pracovní otázku. Škopilot najde odpovídající pasáž v onboardingových dokumentech Škoda a ukáže ji i se zdrojem. Žádné hádání AI: každá odpověď je citace.",
+    "placeholder": "např. Kdy plánuji dovolenou týmu?",
+    "ask": "Zeptat se",
+    "answers": "Z dokumentů",
+    "source": "Zdroj",
+    "context": "Zobrazit celou pasáž",
+    "noAnswer": "V dokumentech jsme nenašli odpovídající pasáž. Zkuste jiná slova, nebo se zeptejte svého HR Business Partnera.",
+    "disclaimer": "Citace pocházejí z dokumentů nahraných HR. V případě pochybností ověřte zdroj.",
+    "example1": "Kdy se plánuje dovolená?",
+    "example2": "Jak řešit konflikt v týmu?",
+    "example3": "Jak přijmout nového člena týmu?"
   }
 }
