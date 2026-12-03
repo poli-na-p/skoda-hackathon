@@ -17,7 +17,7 @@
       "topic": "hr-processes",
       "mandatory": true,
       "priority": 2,
-      "title": { "en": "Hiring a new team member" },
+      "title": { "en": "Hiring a new team member", "cs": "Nástup nového člena týmu" },
       "files": { "en": ["Onboarding - new hire.pptx", "Commentary - new hire.docx"] }
     },
     {
@@ -64,7 +64,7 @@
       "topic": "culture",
       "mandatory": true,
       "priority": 3,
-      "title": { "en": "Our values and behavioural model" },
+      "title": { "en": "Our values and behavioural model", "cs": "Naše hodnoty a model chování" },
       "files": { "en": ["Intro_ 1st part_Behavio Internal.pdf", "How 2nd part_Behavio Internal_Final.pdf", "Company_Culture_EN_new.pdf"] }
     },
     {
@@ -72,7 +72,7 @@
       "topic": "leadership",
       "mandatory": true,
       "priority": 1,
-      "title": { "en": "Requirement profile for leaders" },
+      "title": { "en": "Requirement profile for leaders", "cs": "Profil požadavků na vedoucí" },
       "files": { "en": ["requirement profie_PDF_EN.pdf"] }
     },
     {
@@ -118,7 +118,7 @@
       "key": "management-development",
       "topic": "team-development",
       "mandatory": false,
-      "title": { "cs": "Personální rozvoj do managementu" },
+      "title": { "en": "Development path into management", "cs": "Personální rozvoj do managementu" },
       "files": { "cs": ["Personální rozvoj do managementu_informace v kostce_final_new.pdf"] }
     },
     {
@@ -126,7 +126,7 @@
       "topic": "team-development",
       "mandatory": false,
       "roles": ["team-leader"],
-      "title": { "cs": "Proces rozvoje vedení v tarifu" },
+      "title": { "en": "Leadership development for tariff staff", "cs": "Proces rozvoje vedení v tarifu" },
       "files": { "cs": ["Prezentace-proces vedení v tarifu_08_2024.pdf"] }
     }
   ]

@@ -8,7 +8,12 @@ export default async function PilotLayout({ children }: { children: React.ReactN
   const user = await requirePage("progress:self");
   const t = await getTranslations();
   const g = await getGarage(db, user.profileId!, await getLocale());
-  const lastInstalled = [...g.stages].reverse().find((s) => s.complete);
+  // Same stage the car highlights as "next", so the chip and the garage agree.
+  const chip = !g.stages.length
+    ? t("garage.levelChipStart", { level: g.level })
+    : g.current
+      ? t("garage.levelChip", { level: g.level, part: t(`pit.parts.${g.current.part}`) })
+      : t("garage.levelChipDone", { level: g.level });
   const items = [
     { href: "/pit", label: t("nav.garageHome"), icon: "🏁" },
     { href: "/pit/missions", label: t("garage.route"), icon: "🗺️" },
@@ -25,7 +30,7 @@ export default async function PilotLayout({ children }: { children: React.ReactN
       <>
         {identity}
         <span className="chip hidden border-volt/50 text-volt sm:inline-flex">
-          {lastInstalled ? t("garage.levelChip", { level: g.level, part: t(`pit.parts.${lastInstalled.part}`) }) : t("garage.levelChipStart", { level: g.level })}
+          {chip}
         </span>
       </>
     }>

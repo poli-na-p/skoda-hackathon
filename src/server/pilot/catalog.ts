@@ -1,4 +1,5 @@
 import type { Mission, PilotProfile, PrismaClient, Document } from "@prisma/client";
+import { topicTitle } from "@/lib/topics";
 
 export type SlotView = {
   slotKey: string;
@@ -43,7 +44,9 @@ export async function getPilotCatalog(db: PrismaClient, profile: ProfileLike, lo
     if (!cur || (cur.language !== locale && m.language === locale)) bySlot.set(m.slotKey, m);
   }
 
-  const slots: SlotView[] = [...bySlot.values()].map((m) => {
+  const slots: SlotView[] = [...bySlot.values()].map((raw) => {
+    // Topic name always in the pilot's language, even if the content is not.
+    const m = { ...raw, document: { ...raw.document, title: topicTitle(raw.document.groupKey, locale, raw.document.title) } };
     const d = m.document;
     const roleMatch = (d.departments.length && profile.department && d.departments.includes(profile.department) ? 1 : 0) + (d.roles.length && profile.roleTag && d.roles.includes(profile.roleTag) ? 1 : 0);
     return {

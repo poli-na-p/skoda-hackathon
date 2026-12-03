@@ -310,6 +310,10 @@
       "ASSISTANT": "AI / digitální asistent",
       "CHECKLIST": "Aktivita v praxi",
       "FIND": "Objevovací úkol"
+    },
+    "onlyIn": {
+      "en": "K dispozici jen v angličtině",
+      "cs": "K dispozici jen v češtině"
     }
   },
   "soon": {
@@ -326,7 +330,8 @@
   },
   "garage": {
     "pilot": "Pilot",
-    "levelChip": "ÚR. {level} · {part} hotovo",
+    "levelChip": "ÚR. {level} · další: {part}",
+    "levelChipDone": "ÚR. {level} · auto hotové",
     "levelChipStart": "ÚR. {level} · na cestě",
     "continue": "Pokračovat",
     "continueSub": "Úroveň {level} · „{topic}“ · mise {n} z {total}",

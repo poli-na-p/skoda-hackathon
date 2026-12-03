@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { topicTitle } from "@/lib/topics";
 import { db } from "@/server/db";
 import { requirePage } from "@/server/auth/session";
 import { MissionPlayer } from "./MissionPlayer";
@@ -10,15 +11,17 @@ export default async function MissionPage({ params }: { params: Promise<{ id: st
   const t = await getTranslations("missions");
   const mission = await db.mission.findFirst({
     where: { id, status: "PUBLISHED" },
-    include: { questions: { orderBy: { order: "asc" }, include: { chunk: { select: { locator: true, sourceFile: true } } } }, document: { select: { title: true } } },
+    include: { questions: { orderBy: { order: "asc" }, include: { chunk: { select: { locator: true, sourceFile: true } } } }, document: { select: { title: true, groupKey: true } } },
   });
   if (!mission) notFound();
+  const locale = await getLocale();
   const done = await db.missionProgress.findUnique({ where: { profileId_slotKey: { profileId: user.profileId!, slotKey: mission.slotKey } } });
   return (
     <article className="mx-auto max-w-3xl space-y-5">
       <header className="card">
-        <p className="text-xs font-semibold uppercase tracking-wide text-volt">{t(`type.${mission.type}`)} · {mission.document.title}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-volt">{t(`type.${mission.type}`)} · {topicTitle(mission.document.groupKey, locale, mission.document.title)}</p>
         <h1 className="h1 mt-1">{mission.title}</h1>
+        {mission.language !== locale && <p className="chip mt-2">{t(`onlyIn.${mission.language}`)}</p>}
         <p className="mt-3 text-mute"><span className="font-semibold text-ink">{t("goal")}:</span> {mission.goal}</p>
         {done && <p className="mt-3 rounded-lg bg-volt/10 p-3 text-sm text-volt">{t("alreadyDone")}</p>}
       </header>

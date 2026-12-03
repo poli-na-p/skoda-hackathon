@@ -310,6 +310,10 @@
       "ASSISTANT": "AI / digital assistant",
       "CHECKLIST": "Real-life activity",
       "FIND": "Discovery task"
+    },
+    "onlyIn": {
+      "en": "Available in English only",
+      "cs": "Available in Czech only"
     }
   },
   "soon": {
@@ -326,7 +330,8 @@
   },
   "garage": {
     "pilot": "Pilot",
-    "levelChip": "LVL {level} · {part} done",
+    "levelChip": "LVL {level} · next: {part}",
+    "levelChipDone": "LVL {level} · car complete",
     "levelChipStart": "LVL {level} · on the road",
     "continue": "Continue",
     "continueSub": "Level {level} · “{topic}” · mission {n} of {total}",
