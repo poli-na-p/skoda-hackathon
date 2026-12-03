@@ -17,6 +17,7 @@ export default async function PilotLayout({ children }: { children: React.ReactN
   const items = [
     { href: "/pit", label: t("nav.garageHome"), icon: "🏁" },
     { href: "/pit/missions", label: t("garage.route"), icon: "🗺️" },
+    { href: "/pit/races", label: t("nav.races"), icon: "🏎️" },
     { href: "/pit/profile", label: t("nav.profile"), icon: "🪖" },
   ];
   const identity = (

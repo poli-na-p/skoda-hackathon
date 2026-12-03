@@ -365,7 +365,9 @@
     "tuning": "Tuning",
     "tuningSub": "Lak, kola a spoilery · brzy",
     "level": "Úroveň",
-    "levelOf": "z {total}"
+    "levelOf": "z {total}",
+    "races": "Závody",
+    "racesSub": "Závody s duchy a žebříček"
   },
   "profile": {
     "title": "Profil pilota",
@@ -471,5 +473,35 @@
     "firstSub": "Celá trasa se všemi tématy, asi 2 hodiny týdně.",
     "experienced": "Jsem zkušený vedoucí",
     "experiencedSub": "Na trase jen povinná témata, asi 1 hodina týdně. Zbytek zůstane jako volitelné vedlejší mise."
+  },
+  "races": {
+    "title": "Závody s duchy",
+    "intro": "Závoď s duchem jiného pilota: {n} rychlých otázek z tvých onboardingových témat. Počítá se každá sekunda a každá špatná odpověď přidá {penalty} s. Tvoje jízda se stane duchem pro dalšího pilota.",
+    "rewards": "Výhra: +{win} XP, dojetí: +{loss} XP. XP dávají první {cap} závody každý den.",
+    "start": "Začít závod",
+    "recent": "Tvoje poslední závody",
+    "leaderboard": "Žebříček",
+    "anonymous": "Anonymní: piloti jsou vidět jen pod přezdívkou a s autem.",
+    "car": "Auto",
+    "pilot": "Pilot",
+    "level": "Úroveň",
+    "km": "km",
+    "wins": "Výhry",
+    "best": "Nejlepší závod",
+    "you": "Ty",
+    "ghost": "Soupeř",
+    "track": "Závodní trať",
+    "vs": "Tvůj soupeř je {callsign}, dojel za {time} s. Připraven?",
+    "go": "Start!",
+    "question": "Otázka {n} z {total}",
+    "finishing": "Projíždíš cílem…",
+    "won": "Vyhrál jsi!",
+    "lost": "Soupeř byl rychlejší",
+    "summary": "Správně {correct} z {total}. Tvůj čas {mine} s, soupeř {ghost} s.",
+    "xp": "+{xp} XP",
+    "noXp": "Bez XP: dnešní závody s odměnou jsi už využil.",
+    "again": "Závodit znovu",
+    "back": "Závody",
+    "notReady": "Zatím není dost kvízových otázek. Nejdřív nahraj dokumenty (make ingest)."
   }
 }

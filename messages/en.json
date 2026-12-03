@@ -365,7 +365,9 @@
     "tuning": "Tuning",
     "tuningSub": "Paint, wheels & spoilers · soon",
     "level": "Level",
-    "levelOf": "of {total}"
+    "levelOf": "of {total}",
+    "races": "Races",
+    "racesSub": "Ghost races and leaderboard"
   },
   "profile": {
     "title": "Pilot profile",
@@ -471,5 +473,35 @@
     "firstSub": "Full route with all topics, about 2 hours a week.",
     "experienced": "I'm an experienced leader",
     "experiencedSub": "Only the mandatory topics on your route, about 1 hour a week. The rest stays as optional side quests."
+  },
+  "races": {
+    "title": "Ghost races",
+    "intro": "Race another pilot's ghost: {n} quick questions from your onboarding topics. Every second counts, and each wrong answer adds {penalty} s. Your run becomes a ghost for the next pilot.",
+    "rewards": "Win: +{win} XP, finish: +{loss} XP. The first {cap} races each day give XP.",
+    "start": "Start a race",
+    "recent": "Your last races",
+    "leaderboard": "Leaderboard",
+    "anonymous": "Anonymous: pilots appear only by callsign and car.",
+    "car": "Car",
+    "pilot": "Pilot",
+    "level": "Level",
+    "km": "km",
+    "wins": "Wins",
+    "best": "Best race",
+    "you": "You",
+    "ghost": "Rival",
+    "track": "Race track",
+    "vs": "Your rival is {callsign}, finished in {time} s. Ready?",
+    "go": "Go!",
+    "question": "Question {n} of {total}",
+    "finishing": "Crossing the line…",
+    "won": "You won!",
+    "lost": "Rival was faster",
+    "summary": "{correct} of {total} correct. Your time {mine} s, rival {ghost} s.",
+    "xp": "+{xp} XP",
+    "noXp": "No XP: you've used today's rewarded races.",
+    "again": "Race again",
+    "back": "Races",
+    "notReady": "Not enough quiz questions yet to race. Load documents first (make ingest)."
   }
 }
