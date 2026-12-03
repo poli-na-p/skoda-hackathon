@@ -90,6 +90,8 @@ The e2e mission test completes one real mission for the `pilot` account.
 - `config`: app settings, the document list, the Škoda model list and the LLM prompt.
 - `messages`: English and Czech UI strings (next-intl). A unit test checks that both files have the same keys.
 - `prisma`: database schema, migrations and seed scripts.
+- `tests`: `tests/unit` holds Vitest unit tests (scheduler, access policy, session tokens, car progress, translations); `tests/e2e` holds Playwright tests for sign-in, a full mission and the main pages on desktop and mobile.
+- `scripts`: developer helpers, not needed to run the app. `inspect-raw.ts` prints what text the pipeline extracts from each file in `data/raw`; `shot.mjs` takes desktop and mobile screenshots of app pages.
 
 ### Scheduling algorithm
 
