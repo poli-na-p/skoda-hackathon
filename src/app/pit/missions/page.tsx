@@ -9,7 +9,8 @@ import formatConfig from "@config/mission-formats.json";
 export default async function RouteMapPage() {
   const user = await requirePage("progress:self");
   const t = await getTranslations();
-  const g = await getGarage(db, user.profileId!, await getLocale());
+  const locale = await getLocale();
+  const g = await getGarage(db, user.profileId!, locale);
   const stops: MapStop[] = g.stages.map((s) => {
     const open = s.slots.find((x) => !x.completed) ?? s.slots[0];
     return {
@@ -65,7 +66,7 @@ export default async function RouteMapPage() {
                     <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm ${slot.completed ? "bg-volt text-pit-950" : "bg-white/10"}`} aria-hidden>{slot.completed ? "✓" : "○"}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{v.mission.title}</span>
-                      <span className="text-xs text-mute">{t(`missions.type.${v.mission.type}`)} · {t("pit.minutes", { count: v.minutes })} · +{v.mission.xp} XP</span>
+                      <span className="text-xs text-mute">{t(`missions.type.${v.mission.type}`)} · {t("pit.minutes", { count: v.minutes })} · +{v.mission.xp} XP{v.mission.language !== locale && <> · {t(`missions.onlyIn.${v.mission.language}`)}</>}</span>
                     </span>
                     <span className={`chip ${slot.completed ? "border-volt/40 text-volt" : ""}`}>{slot.completed ? t("pit.done") : t("pit.open")}</span>
                   </Link>
@@ -84,7 +85,7 @@ export default async function RouteMapPage() {
                 <Link href={`/pit/missions/${v.mission.id}`} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 hover:border-volt/50">
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium">{v.mission.title}</span>
-                    <span className="text-xs text-mute">{t(`missions.type.${v.mission.type}`)} · +{v.mission.xp} XP</span>
+                    <span className="text-xs text-mute">{t(`missions.type.${v.mission.type}`)} · +{v.mission.xp} XP{v.mission.language !== locale && <> · {t(`missions.onlyIn.${v.mission.language}`)}</>}</span>
                   </span>
                   <span className={`chip ${v.completed ? "border-volt/40 text-volt" : ""}`}>{v.completed ? t("pit.done") : t("pit.open")}</span>
                 </Link>

@@ -45,7 +45,7 @@ export async function AppShell({
                 </form>
               )}
               <form action={logoutAction}>
-                <button className="rounded-lg px-2 py-1.5 text-xs font-semibold text-mute hover:bg-white/10 hover:text-ink">
+                <button className="whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold text-mute hover:bg-white/10 hover:text-ink">
                   {t("common.signOut")}
                 </button>
               </form>
