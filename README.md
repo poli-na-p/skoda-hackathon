@@ -166,9 +166,8 @@ This is an MVP. These features are designed (the data model is already in `prism
 - More personalisation (preferred name, department, custom weekly budget), profile settings and data deletion
 
 Other limitations:
-- Offline missions are plainer than LLM-written ones (fill-the-gap questions). Add a free Gemini key for better questions.
+- Offline missions are plainer than LLM-written ones (fill-the-gap questions)
 - OCR text from infographics is imperfect, so missions built from them can be rougher than those from text documents.
 - Videos are watched, not transcribed: a topic's questions come from its documents.
-- The organizers' intro deck (`Hackathon_New leader onboarding_Intro.pptx`) is about the hackathon itself and is not used as content.
 - The pilot test account has no department or role set by default (`APP_PILOT_DEPARTMENT`, `APP_PILOT_ROLE`), so the role-specific document (`tariff-leadership`) is filtered out of its journey.
 - Topics that exist in only one language are shown in that language.
